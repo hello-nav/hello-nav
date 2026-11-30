@@ -31,7 +31,7 @@ export default <AppItem[]>[
   {
     homepage: 'https://www.solidjs.com/',
     repository: 'https://github.com/solidjs/solid',
-    icon: 'solidjs.png',
+    icon: 'solid.png',
     keywords: ['solidjs'],
     name: 'Solid',
   },
@@ -155,6 +155,7 @@ export default <AppItem[]>[
     keywords: ['remix'],
     name: 'Remix',
     darkInvert: true,
+    lessRadius: true,
   },
   {
     homepage: 'https://qwik.dev/',
@@ -317,6 +318,13 @@ export default <AppItem[]>[
     icon: 'electron.png',
     keywords: ['electron'],
     name: 'Electron',
+  },
+  {
+    homepage: 'https://nwjs.io/',
+    repository: 'https://github.com/nwjs/nw.js',
+    icon: 'nw.png',
+    keywords: ['nw'],
+    name: 'NW.js',
   },
   {
     homepage: 'https://electron-vite.github.io/',

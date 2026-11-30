@@ -37,14 +37,16 @@
       align-items: center;
       img {
         display: inline-block;
-        width: 40px;
-        height: 40px;
+        width: auto;
+        height: auto;
+        max-width: 52px;
+        max-height: 40px;
         border-radius: 8px;
         opacity: var(--nav-app-logo-op);
         transition: filter 0.3s;
         filter: none;
         &.less-radius {
-          border-radius: 3px;
+          border-radius: 0px;
         }
         &.dark-invert {
           filter: var(--nav-app-logo-filter-invert);

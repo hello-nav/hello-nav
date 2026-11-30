@@ -107,6 +107,7 @@ export default <AppItem[]>[
     keywords: ['bolt', 'ai'],
     name: 'Bolt',
     darkInvert: true,
+    lessRadius: true,
   },
   {
     homepage: 'https://openclaw.ai/',
@@ -231,12 +232,14 @@ export default <AppItem[]>[
     icon: 'siliconflow.png',
     keywords: ['siliconflow', '硅基流动', 'ai'],
     name: 'SiliconFlow',
+    lessRadius: true,
   },
   {
     homepage: 'https://www.siliconflow.cn/',
     icon: 'siliconflow.png',
     keywords: ['siliconflow', '硅基流动', 'ai'],
     name: '硅基流动',
+    lessRadius: true,
   },
   {
     homepage: 'https://ollama.com/',
@@ -294,6 +297,7 @@ export default <AppItem[]>[
     icon: 'eve.png',
     keywords: ['eve', 'vercel', 'ai', 'agent', 'framework'],
     name: 'eve',
+    darkInvert: true,
     lessRadius: true,
   },
   {

@@ -5,56 +5,77 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+    timeout-minutes: 10
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
         with:
-          node-version: '18'
+          persist-credentials: false
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
         with:
           version: 9
 
-      - name: Cache pnpm dependencies
-        uses: actions/cache@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          path: ~/.pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-      - name: Build the project
+      - name: Build
+        env:
+          ENV_PROD: ${{ secrets.ENV_PROD }}
         run: |
-          echo "${{ secrets.ENV_PROD }}" > .env.production
+          printf '%s\n' "$ENV_PROD" > .env.production
           pnpm run build:lib
           pnpm run build
 
-      - name: Clone website repo
-        uses: GuillaumeFalourd/clone-github-repo-action@v1
+      # GITHUB_TOKEN only has access to this repository, so the Pages repository
+      # uses a fine-grained PAT with Contents: read/write permission.
+      - name: Checkout Pages repository
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v7
         with:
-          owner: hello-nav
-          repository: hello-nav.github.io
-          access-token: ${{ secrets.ACCESS_TOKEN }}
+          repository: hello-nav/hello-nav.github.io
+          ref: master
+          token: ${{ secrets.ACCESS_TOKEN }}
+          path: deploy
+          fetch-depth: 1
 
-      - name: Deploy
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: deploy
         run: |
-          sudo chown -R $USER:$USER ./hello-nav.github.io
-          cd hello-nav.github.io
-          rm -rf ./*
-          cp -r ../dist/* ./
-          git config --global user.name ${{ secrets.REPO_USER }}
-          git config --global user.email ${{ secrets.REPO_EMAIL }}
-          git add .
-          git commit -m 'CI BUILD'
-          git push origin master
+          # Mirror Vite's output while preserving this checkout's .git directory.
+          rsync -a --delete --exclude='.git/' ../dist/ ./
+          # The output is already static HTML; skip GitHub Pages' Jekyll processing.
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+
+          if git diff --cached --quiet; then
+            echo "No deployment changes to commit."
+            exit 0
+          fi
+
+          git commit -m "deploy: ${GITHUB_SHA}"
+          git push origin HEAD:master

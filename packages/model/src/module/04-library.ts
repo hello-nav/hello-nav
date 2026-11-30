@@ -687,13 +687,6 @@ export default <AppItem[]>[
     name: 'Objection.js',
   },
   {
-    homepage: 'https://graphql.org/',
-    repository: 'https://github.com/graphql/graphiql',
-    icon: 'graphql.png',
-    keywords: ['graphql'],
-    name: 'GraphQL',
-  },
-  {
     homepage: 'https://www.apollographql.com/',
     repository: 'https://github.com/apollographql',
     icon: 'apollographql.png',

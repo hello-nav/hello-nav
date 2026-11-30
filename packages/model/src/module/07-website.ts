@@ -167,6 +167,7 @@ export default <AppItem[]>[
     icon: 'mdn.png',
     keywords: ['mdn'],
     name: 'MDN',
+    lessRadius: true,
   },
   {
     homepage: 'https://developer.chrome.com/',
@@ -192,6 +193,7 @@ export default <AppItem[]>[
     icon: 'stackoverflow.png',
     keywords: ['stack overflow'],
     name: 'StackOverflow',
+    darkInvert: true,
   },
   {
     homepage: 'https://caniuse.com/',
@@ -345,6 +347,7 @@ export default <AppItem[]>[
     icon: 'tembo.png',
     keywords: ['tembo'],
     name: 'Tembo',
+    darkInvert: true,
   },
   {
     homepage: 'https://turso.tech/drizzle',
@@ -392,8 +395,8 @@ export default <AppItem[]>[
     darkInvert: true,
   },
   {
-    homepage: 'https://github.com/jsfiddle',
-    repository: 'https://jsfiddle.net/',
+    homepage: 'https://jsfiddle.net/',
+    repository: 'https://github.com/jsfiddle',
     icon: 'js-fiddle.png',
     keywords: ['js-fiddle'],
     name: 'JSFiddle',

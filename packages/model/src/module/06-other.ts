@@ -121,6 +121,7 @@ export default <AppItem[]>[
     icon: 'docker.png',
     keywords: ['docker'],
     name: 'Docker',
+    darkInvert: true,
   },
   {
     homepage: 'http://nginx.org/',
@@ -184,6 +185,13 @@ export default <AppItem[]>[
     icon: 'sqlite.png',
     keywords: ['sqlite'],
     name: 'SQLite',
+  },
+  {
+    homepage: 'https://graphql.org/',
+    repository: 'https://github.com/graphql/graphiql',
+    icon: 'graphql.png',
+    keywords: ['graphql'],
+    name: 'GraphQL',
   },
   {
     homepage: 'https://www.mongodb.com/',
