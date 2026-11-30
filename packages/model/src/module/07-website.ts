@@ -219,6 +219,7 @@ export default <AppItem[]>[
     icon: 'travis.png',
     keywords: ['travis', 'ci'],
     name: 'Travis',
+    darkInvert: true,
   },
   {
     homepage: 'https://www.jenkins.io/',
@@ -233,34 +234,6 @@ export default <AppItem[]>[
     icon: 'vscode.png',
     keywords: ['vscode', 'visual studio code', 'microsoft', 'editor', 'ide', 'code'],
     name: 'VSCode',
-  },
-  {
-    homepage: 'https://www.cursor.com/',
-    repository: 'https://github.com/getcursor/cursor',
-    icon: 'cursor.png',
-    keywords: ['cursor', 'ai', 'agent', 'editor', 'ide', 'code'],
-    name: 'Cursor',
-    darkInvert: true,
-  },
-  {
-    homepage: 'https://www.trae.cn/',
-    repository: 'https://github.com/Trae-AI',
-    icon: 'trae.png',
-    keywords: ['trae', 'ai', 'agent', 'editor', 'ide', 'code'],
-    name: 'Trae',
-  },
-  {
-    homepage: 'https://kiro.dev/',
-    repository: 'https://github.com/kirodotdev/Kiro',
-    icon: 'kiro.png',
-    keywords: ['kiro', 'ai', 'agent', 'editor', 'ide', 'code'],
-    name: 'Kiro',
-  },
-  {
-    homepage: 'https://antigravity.google/',
-    icon: 'antigravity.png',
-    keywords: ['antigravity', 'google', 'ai', 'agent', 'editor', 'ide', 'code'],
-    name: 'Antigravity',
   },
   {
     homepage: 'https://www.jetbrains.com/webstorm/',
@@ -297,6 +270,7 @@ export default <AppItem[]>[
     icon: 'netlify.png',
     keywords: ['netlify'],
     name: 'Netlify',
+    darkInvert: true,
   },
   {
     homepage: 'https://www.cloudflare.com/',

@@ -70,11 +70,11 @@ export default <AppItem[]>[
     name: 'tsdown',
   },
   {
-    homepage: 'https://makojs.dev/',
-    repository: 'https://github.com/umijs/mako',
-    icon: 'mako.png',
-    keywords: ['mako'],
-    name: 'Mako',
+    homepage: 'https://utoo.land/',
+    repository: 'https://github.com/utooland/utoo',
+    icon: 'utoo.png',
+    keywords: ['utoo'],
+    name: 'Utoo',
   },
   {
     homepage: 'https://www.farmfe.org/',
@@ -536,7 +536,6 @@ export default <AppItem[]>[
     icon: 'axios.png',
     keywords: ['axios'],
     name: 'Axios',
-    darkInvert: true,
   },
   {
     homepage: 'https://github.com/sindresorhus/ky',
@@ -611,11 +610,12 @@ export default <AppItem[]>[
     icon: 'diffs.png',
     keywords: ['diffs'],
     name: 'Diffs',
+    darkInvert: true,
   },
   {
     homepage: 'https://gsap.com/',
     repository: 'https://github.com/greensock/GSAP',
-    icon: 'greensock.png',
+    icon: 'gsap.png',
     keywords: ['greensock', 'gsap'],
     name: 'GreenSock',
   },
@@ -648,7 +648,7 @@ export default <AppItem[]>[
     icon: 'prisma.png',
     keywords: ['prisma', 'orm'],
     name: 'Prisma',
-    darkInvert: true,
+    lessRadius: true,
   },
   {
     homepage: 'https://typeorm.io/',

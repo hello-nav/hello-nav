@@ -93,11 +93,25 @@ export default <AppItem[]>[
     name: 'Naive UI',
   },
   {
-    homepage: 'https://primevue.org/',
+    homepage: 'https://primevue.dev/',
     repository: 'https://github.com/primefaces/primevue',
     icon: 'primevue.png',
     keywords: ['primevue', 'vue', 'ui'],
     name: 'PrimeVue',
+  },
+  {
+    homepage: 'https://primereact.dev/',
+    repository: 'https://github.com/primefaces/primereact',
+    icon: 'primereact.png',
+    keywords: ['primereact', 'react', 'ui'],
+    name: 'PrimeReact',
+  },
+  {
+    homepage: 'https://primeng.dev/',
+    repository: 'https://github.com/primefaces/primeng',
+    icon: 'primeng.png',
+    keywords: ['primeng', 'angular', 'ng', 'ui'],
+    name: 'PrimeNG',
   },
   {
     homepage: 'https://reka-ui.com/',
@@ -574,10 +588,11 @@ export default <AppItem[]>[
   },
   {
     homepage: 'https://phosphoricons.com/',
-    repository: 'https://github.com/haruaki07/phosphor-svelte',
-    icon: 'phosphor-svelte.png',
+    repository: 'https://github.com/phosphor-icons',
+    icon: 'phosphor.png',
     keywords: ['phosphor', 'icon'],
     name: 'Phosphor',
+    darkInvert: true,
   },
   {
     homepage: 'https://www.flaticon.com/',

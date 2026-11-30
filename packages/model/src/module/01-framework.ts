@@ -340,7 +340,7 @@ export default <AppItem[]>[
     name: 'Tauri',
   },
   {
-    homepage: 'https://ionic.io/',
+    homepage: 'https://ionicframework.com/',
     repository: 'https://github.com/ionic-team',
     icon: 'ionic.png',
     keywords: ['ionic'],

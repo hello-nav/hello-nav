@@ -224,7 +224,7 @@ export default <AppItem[]>[
     name: 'TSNode',
   },
   {
-    homepage: 'https://tsx.is/',
+    homepage: 'https://tsx.hirok.io/',
     repository: 'https://github.com/privatenumber/tsx',
     icon: 'tsx.png',
     keywords: ['tsx'],
