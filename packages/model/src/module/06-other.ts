@@ -193,11 +193,11 @@ export default <AppItem[]>[
     name: 'MongoDB',
   },
   {
-    homepage: 'https://www.edgedb.com/',
-    repository: 'https://github.com/edgedb/edgedb',
-    icon: 'edgedb.png',
-    keywords: ['edgedb'],
-    name: 'EdgeDB',
+    homepage: 'https://www.geldata.com/',
+    repository: 'https://github.com/geldata/gel',
+    icon: 'gel.png',
+    keywords: ['gel', 'edgedb', 'postgres'],
+    name: 'Gel',
   },
   {
     homepage: 'https://pingcap.com/',

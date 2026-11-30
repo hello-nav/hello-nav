@@ -174,7 +174,7 @@ export default <AppItem[]>[
     name: 'Actionhero',
   },
   {
-    homepage: 'https://docs.marblejs.com/',
+    homepage: 'https://marblejs.gitbook.io/docs',
     repository: 'https://github.com/marblejs/marble',
     icon: 'marble.png',
     keywords: ['marble'],

@@ -257,6 +257,13 @@ export default <AppItem[]>[
     name: 'Ariakit',
   },
   {
+    homepage: 'https://react-aria.adobe.com/',
+    repository: 'https://github.com/adobe/react-spectrum',
+    icon: 'react-aria.png',
+    keywords: ['react-aria', 'react', 'accessibility', 'ui'],
+    name: 'React Aria',
+  },
+  {
     homepage: 'https://www.radix-ui.com/',
     repository: 'https://github.com/radix-ui',
     icon: 'radixui.png',
@@ -280,13 +287,6 @@ export default <AppItem[]>[
     name: 'Kumo',
     lessRadius: true,
     darkInvert: true,
-  },
-  {
-    homepage: 'https://reach.tech/',
-    repository: 'https://github.com/reach/reach-ui',
-    icon: 'reach-ui.png',
-    keywords: ['reachui', 'react', 'ui'],
-    name: 'Reach UI',
   },
   {
     homepage: 'https://zagjs.com/',
@@ -586,10 +586,10 @@ export default <AppItem[]>[
     name: 'Flaticon',
   },
   {
-    homepage: 'https://www.iconfinder.com/',
-    icon: 'iconfinder.png',
-    keywords: ['iconfinder'],
-    name: 'Iconfinder',
+    homepage: 'https://www.magnific.com/icons',
+    icon: 'magnific.png',
+    keywords: ['magnific', 'iconfinder', 'freepik', 'icon'],
+    name: 'Magnific Icons',
     darkInvert: true,
   },
   {
@@ -604,13 +604,6 @@ export default <AppItem[]>[
     icon: 'streamline.png',
     keywords: ['streamline', 'icon'],
     name: 'Streamline',
-  },
-  {
-    homepage: 'https://smashicons.com/',
-    repository: 'https://github.com/Smashicons',
-    icon: 'smashicons.png',
-    keywords: ['smashicons'],
-    name: 'Smashicons',
   },
   {
     homepage: 'https://www.figma.com/',

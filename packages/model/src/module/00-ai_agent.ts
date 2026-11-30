@@ -128,6 +128,13 @@ export default <AppItem[]>[
     lessRadius: true,
   },
   {
+    homepage: 'https://devin.ai/',
+    icon: 'devin.png',
+    keywords: ['devin', 'devin desktop', 'windsurf', 'ai', 'agent', 'coding agent'],
+    name: 'Devin',
+    darkInvert: true,
+  },
+  {
     homepage: 'https://ampcode.com/',
     icon: 'amp.png',
     keywords: ['ampcode', 'ai'],
@@ -150,14 +157,6 @@ export default <AppItem[]>[
     darkInvert: true,
   },
   {
-    homepage: 'https://roocode.com/',
-    repository: 'https://github.com/RooCodeInc/Roo-Code',
-    icon: 'roocode.png',
-    keywords: ['roocode', 'ai'],
-    name: 'Roo Code',
-    darkInvert: true,
-  },
-  {
     homepage: 'https://huggingface.co/',
     repository: 'https://github.com/huggingface',
     icon: 'huggingface.png',
@@ -169,7 +168,6 @@ export default <AppItem[]>[
     icon: 'openrouter.png',
     keywords: ['openrouter', 'ai'],
     name: 'OpenRouter',
-    darkInvert: true,
   },
   {
     homepage: 'https://www.siliconflow.com/',

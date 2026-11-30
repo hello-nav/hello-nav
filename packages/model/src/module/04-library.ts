@@ -77,13 +77,6 @@ export default <AppItem[]>[
     name: 'Mako',
   },
   {
-    homepage: 'https://turbo.build/pack/',
-    repository: 'https://github.com/vercel/turbo',
-    icon: 'turbopack.png',
-    keywords: ['turbopack'],
-    name: 'Turbopack',
-  },
-  {
     homepage: 'https://www.farmfe.org/',
     repository: 'https://github.com/farm-fe/farm',
     icon: 'farm.png',

@@ -78,7 +78,7 @@ export default <AppItem[]>[
     name: 'Ice',
   },
   {
-    homepage: 'https://dvajs.com/',
+    homepage: 'https://github.com/dvajs/dva',
     repository: 'https://github.com/dvajs/dva',
     icon: 'dvajs.png',
     keywords: ['dvajs', 'react'],
@@ -192,11 +192,11 @@ export default <AppItem[]>[
     name: 'SST',
   },
   {
-    homepage: 'https://redwoodjs.com/',
-    repository: 'https://github.com/redwoodjs/redwood',
-    icon: 'redwoodjs.png',
-    keywords: ['redwoodjs'],
-    name: 'Redwood',
+    homepage: 'https://rwsdk.com/',
+    repository: 'https://github.com/redwoodjs/sdk',
+    icon: 'redwoodsdk.png',
+    keywords: ['redwoodsdk', 'redwood', 'react', 'cloudflare'],
+    name: 'RedwoodSDK',
   },
   {
     homepage: 'https://imba.io/',
@@ -326,7 +326,7 @@ export default <AppItem[]>[
     name: 'Electron⚡️Vite',
   },
   {
-    homepage: 'https://www.electrobun.dev/',
+    homepage: 'https://electrobun.dev/',
     repository: 'https://github.com/blackboardsh/electrobun',
     icon: 'electrobun.png',
     keywords: ['electrobun'],
@@ -425,6 +425,14 @@ export default <AppItem[]>[
     icon: 'chameleon.png',
     keywords: ['chameleon'],
     name: 'Chameleon',
+  },
+  {
+    homepage: 'https://eve.dev/',
+    repository: 'https://github.com/vercel/eve',
+    icon: 'eve.png',
+    keywords: ['eve', 'vercel', 'ai', 'agent', 'framework'],
+    name: 'eve',
+    lessRadius: true,
   },
   {
     homepage: 'https://developers.weixin.qq.com/miniprogram/dev/framework/',

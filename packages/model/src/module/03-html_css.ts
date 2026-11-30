@@ -107,7 +107,7 @@ export default <AppItem[]>[
     darkInvert: true,
   },
   {
-    homepage: 'https://stitches.dev/',
+    homepage: 'https://github.com/stitchesjs/stitches',
     repository: 'https://github.com/stitchesjs/stitches',
     icon: 'stitches.png',
     keywords: ['stitches', 'css'],
