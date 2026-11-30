@@ -112,6 +112,13 @@ export default <AppItem[]>[
     darkInvert: true,
   },
   {
+    homepage: 'https://qoder.com/',
+    icon: 'qoder.png',
+    keywords: ['qoder', 'ai', 'agent', 'editor', 'ide', 'code'],
+    name: 'Qoder',
+    lessRadius: true,
+  },
+  {
     homepage: 'https://cline.bot/',
     repository: 'https://github.com/cline/cline',
     icon: 'cline.png',
@@ -215,5 +222,28 @@ export default <AppItem[]>[
     icon: 'coze.png',
     keywords: ['coze', 'ai'],
     name: 'Coze',
+  },
+  {
+    homepage: 'https://crewai.com/',
+    repository: 'https://github.com/crewaiinc/crewai',
+    icon: 'crewai.png',
+    keywords: ['crewai', 'crew ai', 'ai', 'agent', 'multi-agent', 'framework'],
+    name: 'CrewAI',
+    darkInvert: true,
+  },
+  {
+    homepage: 'https://www.langchain.com/langgraph',
+    repository: 'https://github.com/langchain-ai/langgraph',
+    icon: 'langgraph.png',
+    keywords: ['langgraph', 'langchain', 'ai', 'agent', 'orchestration', 'framework'],
+    name: 'LangGraph',
+  },
+  {
+    homepage: 'https://eve.dev/',
+    repository: 'https://github.com/vercel/eve',
+    icon: 'eve.png',
+    keywords: ['eve', 'vercel', 'ai', 'agent', 'framework'],
+    name: 'eve',
+    lessRadius: true,
   },
 ]

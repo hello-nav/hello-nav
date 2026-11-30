@@ -427,14 +427,6 @@ export default <AppItem[]>[
     name: 'Chameleon',
   },
   {
-    homepage: 'https://eve.dev/',
-    repository: 'https://github.com/vercel/eve',
-    icon: 'eve.png',
-    keywords: ['eve', 'vercel', 'ai', 'agent', 'framework'],
-    name: 'eve',
-    lessRadius: true,
-  },
-  {
     homepage: 'https://developers.weixin.qq.com/miniprogram/dev/framework/',
     icon: 'wechatmp.png',
     keywords: ['微信小程序', 'weixin', 'wechat', 'xiaochengxu', 'miniapp', 'miniprogram', 'microapp', 'mp'],
