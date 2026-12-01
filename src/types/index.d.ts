@@ -3,6 +3,8 @@ declare global {
 
   interface AppItem {
     name: string
+    /** Stable key used when a customized display name differs from the model name. */
+    originalName?: string
     homepage: string
     repository?: string
     repositoryProvider?: RepositoryProvider

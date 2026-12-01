@@ -1,4 +1,12 @@
-import { useState, useEffect, createContext, useCallback, useContext, type PropsWithChildren } from 'react'
+import { useState, useEffect, createContext, useCallback, useContext, useRef, type PropsWithChildren } from 'react'
+
+const APP_OVERRIDES_STORAGE_KEY = 'HELLO_NAV_APP_OVERRIDES'
+
+type EditableAppFields = Pick<AppItem, 'name' | 'homepage' | 'repository'>
+type AppOverrides = Record<string, EditableAppFields>
+export type EditingApp = AppItem & { isFiltering: boolean }
+
+const getAppIdentity = (app: AppItem) => app.originalName || app.name
 
 const AppsContext = createContext({
   favoriteApps: [] as Array<AppItem>,
@@ -11,9 +19,36 @@ const AppsContext = createContext({
   hiddenAppNames: [] as string[],
   setHiddenApps: (apps: Array<AppItem>) => {},
   toggleVisible: (app: AppItem) => {},
+  customizeApp: (app: AppItem) => app,
+  editingApp: null as EditingApp | null,
+  editingOrigin: null as HTMLElement | null,
+  editApp: (app: EditingApp, origin: HTMLElement | null) => {},
+  closeEditing: () => {},
+  saveEditedApp: (app: EditableAppFields) => {},
 })
 
 const AppsProvider = ({ children }: any) => {
+  const [appOverrides, setAppOverrides] = useState<AppOverrides>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(APP_OVERRIDES_STORAGE_KEY)!) || {}
+    } catch (_) {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem(APP_OVERRIDES_STORAGE_KEY, JSON.stringify(appOverrides))
+  }, [appOverrides])
+
+  const customizeApp = useCallback(
+    (app: AppItem): AppItem => {
+      const originalName = getAppIdentity(app)
+      const override = appOverrides[originalName]
+      return override ? { ...app, ...override, originalName } : app
+    },
+    [appOverrides],
+  )
+
   // favorite app
   const [favoriteApps, setFavoriteApps] = useState(() => {
     let apps: Array<AppItem> = []
@@ -32,7 +67,7 @@ const AppsProvider = ({ children }: any) => {
     return apps
   })
 
-  const favoriteAppNames = Array.from(favoriteApps).map(app => app.name)
+  const favoriteAppNames = Array.from(favoriteApps).map(getAppIdentity)
 
   useEffect(() => {
     localStorage.setItem('HELLO_NAV_FAVORITE', JSON.stringify(Array.from(favoriteApps)))
@@ -41,11 +76,12 @@ const AppsProvider = ({ children }: any) => {
   const toggleFavorite = useCallback(
     (app: AppItem) => {
       const apps = Array.from(favoriteApps)
-      const index = apps.findIndex(item => item.name === app.name)
+      const appIdentity = getAppIdentity(app)
+      const index = apps.findIndex(item => getAppIdentity(item) === appIdentity)
       if (index >= 0) {
         apps.splice(index, 1)
       } else {
-        apps.push({ ...app, favorite: true })
+        apps.push({ ...app, originalName: appIdentity, favorite: true })
       }
       apps.forEach((a, i) => {
         delete a.first
@@ -65,7 +101,7 @@ const AppsProvider = ({ children }: any) => {
   const moveLeft = useCallback(
     (app: AppItem) => {
       const apps = Array.from(favoriteApps)
-      const index = apps.findIndex(item => item.name === app.name)
+      const index = apps.findIndex(item => getAppIdentity(item) === getAppIdentity(app))
       if (index > 0) {
         apps.splice(index, 1)
         apps.splice(index - 1, 0, { ...app })
@@ -87,7 +123,7 @@ const AppsProvider = ({ children }: any) => {
   const moveRight = useCallback(
     (app: AppItem) => {
       const apps = Array.from(favoriteApps)
-      const index = apps.findIndex(item => item.name === app.name)
+      const index = apps.findIndex(item => getAppIdentity(item) === getAppIdentity(app))
       if (index < apps.length - 1) {
         apps.splice(index, 1)
         apps.splice(index + 1, 0, { ...app })
@@ -137,6 +173,54 @@ const AppsProvider = ({ children }: any) => {
     [hiddenApps],
   )
 
+  const [editingApp, setEditingApp] = useState<EditingApp | null>(null)
+  const [editingOrigin, setEditingOrigin] = useState<HTMLElement | null>(null)
+  const editingOriginElementRef = useRef<HTMLElement | null>(null)
+  const restoreEditingOrigin = useCallback(() => {
+    if (editingOriginElementRef.current) {
+      editingOriginElementRef.current.style.visibility = ''
+      editingOriginElementRef.current = null
+    }
+  }, [])
+  const editApp = useCallback(
+    (app: EditingApp, origin: HTMLElement | null) => {
+      restoreEditingOrigin()
+      setEditingOrigin(origin)
+      // Keep the grid slot intact while the dialog's matching back face takes
+      // over visually from the exact same rectangle.
+      if (origin) {
+        origin.style.visibility = 'hidden'
+        editingOriginElementRef.current = origin
+      }
+      setEditingApp(app)
+    },
+    [restoreEditingOrigin],
+  )
+  const closeEditing = useCallback(() => {
+    restoreEditingOrigin()
+    setEditingApp(null)
+    setEditingOrigin(null)
+  }, [restoreEditingOrigin])
+
+  useEffect(() => () => restoreEditingOrigin(), [restoreEditingOrigin])
+  const saveEditedApp = useCallback(
+    (app: EditableAppFields) => {
+      if (!editingApp) return
+
+      const originalName = getAppIdentity(editingApp)
+      // Overrides are keyed by the immutable model name. This keeps favorites,
+      // category entries, and renamed cards pointing at the same logical app.
+      setAppOverrides(overrides => ({
+        ...overrides,
+        [originalName]: app,
+      }))
+      restoreEditingOrigin()
+      setEditingApp(null)
+      setEditingOrigin(null)
+    },
+    [editingApp, restoreEditingOrigin],
+  )
+
   const value = {
     favoriteApps,
     favoriteAppNames,
@@ -148,6 +232,12 @@ const AppsProvider = ({ children }: any) => {
     hiddenAppNames,
     setHiddenApps,
     toggleVisible,
+    customizeApp,
+    editingApp,
+    editingOrigin,
+    editApp,
+    closeEditing,
+    saveEditedApp,
   }
 
   return <AppsContext.Provider value={value}>{children}</AppsContext.Provider>

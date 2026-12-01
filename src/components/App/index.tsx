@@ -8,6 +8,7 @@ import WithError from '../WithError'
 import Message from '../WithError/Message'
 import Sidebar from '../Sidebar'
 import Footer from '../Footer'
+import EditingDialog from '../EditingDialog'
 
 const CATEGORY_TYPES: CategoryTypes = ['category', 'list']
 const ContainWithNotFind = WithError<ContainWrapProp>(ContainWrap, Message)
@@ -50,7 +51,7 @@ function App() {
   // Clearing expands the result set, but progressive rendering caps that
   // synchronous work. Other searches stay deferred so typing remains urgent.
   const resultFilterKey = filterKey ? deferredFilterKey : ''
-  const { favoriteApps } = useContext(AppsContext)
+  const { favoriteApps, customizeApp, closeEditing } = useContext(AppsContext)
 
   // Keep the controlled input synchronous while the large card tree follows
   // the deferred value at a lower priority.
@@ -59,22 +60,35 @@ function App() {
     [resultFilterKey],
   )
   const libraries = useMemo<AppItem[] | CateItem[]>(() => {
-    const favoriteNames = new Set(favoriteApps.map(app => app.name))
+    const customizedFavorites = favoriteApps.map(customizeApp)
+    const favoriteNames = new Set(customizedFavorites.map(app => app.originalName || app.name))
+    const customizeLibraryApp = (app: AppItem) => {
+      const customizedApp = customizeApp(app)
+      // Work on a new object because transformAppKeyWords mutates its argument.
+      // Including the edited name makes renamed apps searchable immediately.
+      const searchableApp = { ...customizedApp, keywords: [...(customizedApp.keywords || [])] }
+      transformAppKeyWords(searchableApp)
+      return searchableApp
+    }
+
     if (type === 'list') {
-      return [...favoriteApps, ...libraryMap.list.filter(app => !favoriteNames.has(app.name))]
+      return [
+        ...customizedFavorites,
+        ...libraryMap.list.filter(app => !favoriteNames.has(app.name)).map(customizeLibraryApp),
+      ]
     }
 
     return [
       {
         title: 'favorites',
-        children: favoriteApps,
+        children: customizedFavorites,
       },
       ...libraryMap.category.map(category => ({
         ...category,
-        children: category.children.filter(app => !favoriteNames.has(app.name)),
+        children: category.children.filter(app => !favoriteNames.has(app.name)).map(customizeLibraryApp),
       })),
     ]
-  }, [favoriteApps, type])
+  }, [customizeApp, favoriteApps, type])
   const filteredLibraries = useMemo(
     () => genFilteredByList(libraries, type, newFilterKey),
     [libraries, type, newFilterKey],
@@ -87,6 +101,11 @@ function App() {
   function toggleType() {
     const typeIndex = CATEGORY_TYPES.indexOf(type)
     setType(CATEGORY_TYPES[(typeIndex + 1) % 2])
+  }
+
+  function toggleSetting() {
+    if (isSettingMode) closeEditing()
+    setIsSettingMode(!isSettingMode)
   }
 
   const resultAppCount =
@@ -103,7 +122,7 @@ function App() {
         type={type}
         isSettingMode={isSettingMode}
         toggleType={toggleType}
-        toggleSetting={() => setIsSettingMode(!isSettingMode)}
+        toggleSetting={toggleSetting}
       />
       <div className="main">
         <ContainWithNotFind
@@ -118,6 +137,7 @@ function App() {
       </div>
       {resultAppCount ? <Sidebar list={filteredLibraries} type={type} hasFavorite={!!favoriteApps.length} /> : null}
       <Footer />
+      <EditingDialog />
     </div>
   )
 }

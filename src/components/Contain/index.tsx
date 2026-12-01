@@ -11,7 +11,7 @@ const Contain = (list: AppItem[], isFiltering: boolean, renderSettings: boolean)
         {...cell}
         isFiltering={isFiltering}
         renderSettings={renderSettings}
-        key={cell.name + (cell.favorite ? '_fav' : '') + (cell.hidden ? '_hid' : '')}
+        key={(cell.originalName || cell.name) + (cell.favorite ? '_fav' : '') + (cell.hidden ? '_hid' : '')}
       />
     ))}
   </ul>
