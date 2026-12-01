@@ -8,7 +8,7 @@ export default defineConfig({
   root: workspaceRoot,
   plugins: [react()],
   resolve: {
-    conditions: ['source', ...defaultClientConditions],
+    conditions: ['hello-nav-source', ...defaultClientConditions],
   },
   build: {
     outDir: fileURLToPath(new URL('./dist', import.meta.url)),

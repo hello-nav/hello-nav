@@ -1,6 +1,7 @@
 import { useCallback, useContext, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { AppsContext, type EditingApp } from '../../hooks'
+import { Button, CloseButton, FieldError, Form, Input, Label, TextField } from '@heroui/react'
+import { AppsContext, useTheme, type EditingApp } from '../../hooks'
 import { SettingsCardContent } from '../Cell'
 import './index.less'
 
@@ -38,6 +39,7 @@ function expandedKeyframe(panel: HTMLElement): Keyframe {
 
 function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLElement | null }) {
   const { closeEditing, saveEditedApp } = useContext(AppsContext)
+  const isDark = useTheme()
   const [draft, setDraft] = useState<EditableAppFields>({
     name: app.name,
     homepage: app.homepage,
@@ -194,64 +196,61 @@ function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLEl
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="editing-dialog__surface">
+        <div className="editing-dialog__surface" data-theme={isDark ? 'dark' : 'light'}>
           <div className="editing-dialog__header">
-            <div>
-              <p className="editing-dialog__eyebrow">APP SETTINGS</p>
-              <h2 id={titleId}>Edit app</h2>
-            </div>
-            <button
-              type="button"
-              className="editing-dialog__close"
-              aria-label="Close editor"
-              onClick={() => animateClosed(closeEditing)}
-            >
-              ×
-            </button>
+            <h2 id={titleId}>Edit app</h2>
+            <CloseButton aria-label="Close editor" onPress={() => animateClosed(closeEditing)} />
           </div>
 
-          <form onSubmit={onSubmit}>
-            <label>
-              <span>Name</span>
-              <input
-                ref={nameInputRef}
-                required
-                value={draft.name}
-                onChange={event => updateDraft('name', event.target.value)}
-              />
-            </label>
-            <label>
-              <span>Homepage</span>
-              <input
-                type="url"
-                required
-                value={draft.homepage}
-                onChange={event => updateDraft('homepage', event.target.value)}
-              />
-            </label>
-            <label>
-              <span>Repository</span>
-              <input
-                type="url"
-                placeholder="Optional"
-                value={draft.repository}
-                onChange={event => updateDraft('repository', event.target.value)}
-              />
-            </label>
+          <Form className="editing-dialog__form" validationBehavior="native" onSubmit={onSubmit}>
+            <TextField
+              className="editing-dialog__field"
+              name="name"
+              isRequired
+              fullWidth
+              value={draft.name}
+              onChange={value => updateDraft('name', value)}
+              validate={value => (value.trim() ? null : 'Enter an app name.')}
+            >
+              <Label>Name</Label>
+              <Input ref={nameInputRef} variant="secondary" fullWidth />
+              <FieldError />
+            </TextField>
+            <TextField
+              className="editing-dialog__field"
+              name="homepage"
+              type="url"
+              isRequired
+              fullWidth
+              value={draft.homepage}
+              onChange={value => updateDraft('homepage', value)}
+            >
+              <Label>Homepage</Label>
+              <Input variant="secondary" fullWidth />
+              <FieldError />
+            </TextField>
+            <TextField
+              className="editing-dialog__field"
+              name="repository"
+              type="url"
+              fullWidth
+              value={draft.repository ?? ''}
+              onChange={value => updateDraft('repository', value)}
+            >
+              <Label>Repository (optional)</Label>
+              <Input variant="secondary" fullWidth />
+              <FieldError />
+            </TextField>
 
             <div className="editing-dialog__actions">
-              <button
-                type="button"
-                className="editing-dialog__button editing-dialog__button--secondary"
-                onClick={() => animateClosed(closeEditing)}
-              >
+              <Button variant="tertiary" onPress={() => animateClosed(closeEditing)}>
                 Cancel
-              </button>
-              <button type="submit" className="editing-dialog__button editing-dialog__button--primary">
+              </Button>
+              <Button type="submit" variant="primary">
                 Save changes
-              </button>
+              </Button>
             </div>
-          </form>
+          </Form>
         </div>
 
         <div className="editing-dialog__card-back app-settings-face" aria-hidden="true">

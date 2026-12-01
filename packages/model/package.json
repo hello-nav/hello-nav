@@ -8,7 +8,7 @@
   "module": "dist/hello-nav.mjs",
   "exports": {
     ".": {
-      "source": "./src/index.ts",
+      "hello-nav-source": "./src/index.ts",
       "import": "./dist/hello-nav.mjs",
       "require": "./dist/hello-nav.umd.js",
       "default": "./dist/hello-nav.mjs"

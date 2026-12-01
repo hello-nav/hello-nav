@@ -16,7 +16,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "types": ["vite/client"],
-    "customConditions": ["source"]
+    "customConditions": ["hello-nav-source"]
   },
   "include": ["src", "packages", "test"],
   "references": [{ "path": "./tsconfig.node.json" }]

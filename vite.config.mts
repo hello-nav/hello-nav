@@ -22,9 +22,8 @@ function inlineThemeSetup(): Plugin {
 export default defineConfig({
   plugins: [inlineThemeSetup(), react()],
   resolve: {
-    // Workspace consumers opt into the package's TypeScript source entry.
-    // External consumers do not enable this condition and receive dist files.
-    conditions: ['source', ...defaultClientConditions],
+    // Opt into our model's source entry without selecting source exports in third-party packages.
+    conditions: ['hello-nav-source', ...defaultClientConditions],
   },
   server: {
     port: 3000,

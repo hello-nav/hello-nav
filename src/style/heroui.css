@@ -1,0 +1,23 @@
+/* Keep the site's existing reset and load Tailwind without Preflight. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@heroui/styles/themes/default';
+@import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/close-button.css' layer(components);
+@import '@heroui/styles/components/field-error.css' layer(components);
+@import '@heroui/styles/components/input.css' layer(components);
+@import '@heroui/styles/components/label.css' layer(components);
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
+
+@layer base {
+  /* HeroUI normally gets these control defaults from Tailwind Preflight. */
+  .editing-dialog__surface :is(button, input) {
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+}
