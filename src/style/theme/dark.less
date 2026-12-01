@@ -1,4 +1,4 @@
-:root.theme--dark {
+:root[data-theme='dark'] {
   --nav-bg-primary: #292929;
   --nav-bg-regular: #1e1e1e;
   --nav-bg-secondary: #303030;
@@ -39,4 +39,13 @@
 
   --nav-logo-filter: opacity(0.4) grayscale(1);
   --nav-logo-filter-hover: opacity(1) brightness(0.8);
+}
+
+:root[data-theme='dark'] .editing-dialog__surface {
+  // Use a lighter panel surface and keep the secondary inputs recessed.
+  --nav-editing-dialog-background: var(--surface-tertiary);
+  --nav-editing-dialog-foreground: var(--surface-tertiary-foreground);
+  --default: var(--surface);
+  --accent: var(--snow);
+  --accent-foreground: var(--eclipse);
 }

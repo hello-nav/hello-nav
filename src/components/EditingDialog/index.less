@@ -12,7 +12,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: rgba(15, 18, 24, 0.58);
+    background: var(--nav-editing-dialog-backdrop);
     backdrop-filter: blur(8px);
     animation: editing-dialog-fade-in 0.2s ease-out;
 
@@ -31,7 +31,7 @@
     grid-template-rows: minmax(0, 1fr);
     box-sizing: border-box;
     border-radius: 16px;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+    box-shadow: var(--nav-editing-dialog-shadow);
     transform: translate(-50%, -50%) rotateY(0deg);
     transform-style: preserve-3d;
     outline: none;
@@ -47,26 +47,13 @@
   }
 
   &__surface {
-    --accent: var(--eclipse);
-    --accent-foreground: var(--snow);
-
     // Let the form size the panel while allowing it to scroll on short screens.
     min-height: 0;
     padding: 24px;
-    color: var(--foreground);
-    background: var(--surface);
+    color: var(--nav-editing-dialog-foreground);
+    background: var(--nav-editing-dialog-background);
     text-align: left;
     overflow: auto;
-
-    &[data-theme='dark'] {
-      --accent: var(--snow);
-      --accent-foreground: var(--eclipse);
-
-      // Lift the panel above the scrim and keep the secondary inputs recessed.
-      --default: var(--surface);
-      color: var(--surface-tertiary-foreground);
-      background: var(--surface-tertiary);
-    }
   }
 
   &__card-back {

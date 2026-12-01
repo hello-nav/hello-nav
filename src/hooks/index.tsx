@@ -249,18 +249,18 @@ const ThemeContext = createContext(false)
 
 const ThemeProvider = ({ children }: PropsWithChildren) => {
   const [isDark, setIsDark] = useState(() => {
-    return document.documentElement.classList.contains('theme--dark')
+    return document.documentElement.dataset.theme === 'dark'
   })
 
   useEffect(() => {
     // Observe the root once so every card does not create its own MutationObserver.
     const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('theme--dark'))
+      setIsDark(document.documentElement.dataset.theme === 'dark')
     })
 
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class'],
+      attributeFilter: ['data-theme'],
     })
 
     return () => observer.disconnect()

@@ -102,12 +102,6 @@ export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?:
           className={`icon ${app.favorite ? 'icon-favorite-active' : 'icon-favorite'}`}
           onClick={onEdit ? () => toggleFavorite(app) : undefined}
         ></div>
-        {app.favorite && !app.isFiltering && (
-          <div
-            className={`icon icon-right ${app.final ? 'disabled' : ''}`}
-            onClick={onEdit ? () => moveRight(app) : undefined}
-          ></div>
-        )}
         <button
           type="button"
           className="icon icon-edit"
@@ -116,6 +110,12 @@ export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?:
           tabIndex={onEdit ? undefined : -1}
           onClick={onEdit}
         ></button>
+        {app.favorite && !app.isFiltering && (
+          <div
+            className={`icon icon-right ${app.final ? 'disabled' : ''}`}
+            onClick={onEdit ? () => moveRight(app) : undefined}
+          ></div>
+        )}
       </div>
     </>
   )

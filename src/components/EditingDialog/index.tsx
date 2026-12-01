@@ -1,7 +1,7 @@
 import { useCallback, useContext, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Button, CloseButton, FieldError, Form, Input, Label, TextField } from '@heroui/react'
-import { AppsContext, useTheme, type EditingApp } from '../../hooks'
+import { AppsContext, type EditingApp } from '../../hooks'
 import { SettingsCardContent } from '../Cell'
 import './index.less'
 
@@ -39,7 +39,6 @@ function expandedKeyframe(panel: HTMLElement): Keyframe {
 
 function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLElement | null }) {
   const { closeEditing, saveEditedApp } = useContext(AppsContext)
-  const isDark = useTheme()
   const [draft, setDraft] = useState<EditableAppFields>({
     name: app.name,
     homepage: app.homepage,
@@ -196,7 +195,7 @@ function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLEl
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="editing-dialog__surface" data-theme={isDark ? 'dark' : 'light'}>
+        <div className="editing-dialog__surface">
           <div className="editing-dialog__header">
             <h2 id={titleId}>Edit app</h2>
             <CloseButton aria-label="Close editor" onPress={() => animateClosed(closeEditing)} />

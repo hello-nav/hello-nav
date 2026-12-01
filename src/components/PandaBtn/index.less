@@ -34,7 +34,7 @@
     animation-delay: 0.15s;
     background: var(--nav-panda-secondary-bg);
   }
-  &.active {
+  :root[data-theme='dark'] & {
     background: var(--nav-panda-secondary-bg);
     &::before {
       animation-name: toggle-before;
