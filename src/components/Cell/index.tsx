@@ -77,20 +77,18 @@ const AppIcon = ({ icon, iconDark, className, name }: AppIconProps) =>
     <img src={icon} className={className} alt={name} loading="lazy" decoding="async" />
   )
 
-const Cell = (appItem: AppItem & { title: string | undefined; isFiltering: boolean; renderSettings: boolean }) => {
-  const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius, title } = appItem
-  const { favoriteAppNames, hiddenAppNames, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
+const Cell = (appItem: AppItem & { isFiltering: boolean; renderSettings: boolean }) => {
+  const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius } = appItem
+  const { hiddenAppNames, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
   const size = getSize(name)
   const repositoryMeta = repository
     ? repositoryProviders[getRepositoryProvider(repository, appItem.repositoryProvider)]
     : undefined
 
-  const isFavoriteApp =
-    (!title || title !== 'favorites') && !appItem.favorite && favoriteAppNames.includes(appItem.name)
   const isHiddenApp = hiddenAppNames.includes(appItem.name)
 
-  return !isFavoriteApp ? (
+  return (
     <li className={`cell ${isHiddenApp ? 'hide' : ''} ${appItem.favorite ? 'favorite' : ''}`}>
       <div className="app-wrap">
         <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
@@ -153,7 +151,7 @@ const Cell = (appItem: AppItem & { title: string | undefined; isFiltering: boole
         </div>
       )}
     </li>
-  ) : null
+  )
 }
 
 export const PlaceholderCell = () => (

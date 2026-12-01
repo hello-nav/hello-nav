@@ -1,0 +1,9 @@
+{
+  "name": "@hello-nav/extension",
+  "private": true,
+  "type": "module",
+  "description": "Chrome new-tab extension build target for Hello Nav",
+  "scripts": {
+    "build": "cross-env VITE_EXT=true vite build --config vite.config.mts && node ./scripts/package.mjs"
+  }
+}

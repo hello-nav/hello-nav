@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "customConditions": [],
+    "isolatedModules": false,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": false,
+    "outDir": ".generated",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": ["index.ts"],
+  "references": []
+}

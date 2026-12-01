@@ -5,19 +5,23 @@
   "license": "MIT",
   "description": "Hello Nav model",
   "main": "dist/hello-nav.umd.js",
-  "module": "dist/hello-nav.es.js",
+  "module": "dist/hello-nav.mjs",
   "exports": {
     ".": {
-      "import": "./dist/hello-nav.es.js",
-      "require": "./dist/hello-nav.umd.js"
+      "source": "./src/index.ts",
+      "import": "./dist/hello-nav.mjs",
+      "require": "./dist/hello-nav.umd.js",
+      "default": "./dist/hello-nav.mjs"
     }
   },
   "keywords": [
     "hello-nav"
   ],
   "scripts": {
-    "dev": "node scripts/build.js --watch",
-    "build": "node scripts/build.js"
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
   },
   "files": [
     "dist"

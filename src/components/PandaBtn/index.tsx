@@ -6,10 +6,6 @@ interface PandaBtnProps {
   onClick?: (event: React.SyntheticEvent) => void
 }
 
-interface ViewTransitionDocument extends Document {
-  startViewTransition?: (updateCallback: () => void) => unknown
-}
-
 const STATUS_CLASS_NAME = 'theme--dark'
 const SWITCHING_CLASS_NAME = 'theme--switching'
 let switchingFrame: number | undefined
@@ -48,19 +44,18 @@ function applyTheme(isStatusTrue: boolean) {
 }
 
 function toggleTheme(isStatusTrue: boolean, updateStatus: () => void) {
-  const viewTransitionDocument = document as ViewTransitionDocument
   const updateTheme = () => {
     pauseThemeTransitions()
     applyTheme(isStatusTrue)
     updateStatus()
   }
 
-  if (!viewTransitionDocument.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     updateTheme()
     return
   }
 
-  viewTransitionDocument.startViewTransition(() => {
+  document.startViewTransition(() => {
     // React may otherwise commit after the browser captures the new snapshot.
     flushSync(updateTheme)
   })

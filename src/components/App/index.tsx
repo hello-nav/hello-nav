@@ -1,7 +1,6 @@
 import { useState, useContext, useDeferredValue, useEffect, useMemo } from 'react'
 import { IGNORE_KEYWORD_REG, transformAppKeyWords } from '../../utils'
 import { AppsContext } from '../../hooks/index'
-import useProgressiveLibraries from '../../hooks/useProgressiveLibraries'
 import libraryTree from '@hello-nav/model'
 import ActionBar from '../ActionBar'
 import ContainWrap from '../Contain'
@@ -59,24 +58,27 @@ function App() {
     () => resultFilterKey.trim().toLowerCase().replace(IGNORE_KEYWORD_REG, ''),
     [resultFilterKey],
   )
-  const libraries = useMemo<AppItem[] | CateItem[]>(
-    () =>
-      type === 'category'
-        ? [
-            {
-              title: 'favorites',
-              children: favoriteApps,
-            },
-            ...libraryMap[type],
-          ]
-        : [...favoriteApps, ...libraryMap[type]],
-    [favoriteApps, type],
-  )
+  const libraries = useMemo<AppItem[] | CateItem[]>(() => {
+    const favoriteNames = new Set(favoriteApps.map(app => app.name))
+    if (type === 'list') {
+      return [...favoriteApps, ...libraryMap.list.filter(app => !favoriteNames.has(app.name))]
+    }
+
+    return [
+      {
+        title: 'favorites',
+        children: favoriteApps,
+      },
+      ...libraryMap.category.map(category => ({
+        ...category,
+        children: category.children.filter(app => !favoriteNames.has(app.name)),
+      })),
+    ]
+  }, [favoriteApps, type])
   const filteredLibraries = useMemo(
     () => genFilteredByList(libraries, type, newFilterKey),
     [libraries, type, newFilterKey],
   )
-  const renderedLibraries = useProgressiveLibraries(filteredLibraries, type, `${type}:${newFilterKey}`)
 
   useEffect(() => {
     window.localStorage.__CATEGORY_TYPE__ = type
@@ -105,7 +107,7 @@ function App() {
       />
       <div className="main">
         <ContainWithNotFind
-          list={renderedLibraries}
+          list={filteredLibraries}
           type={type}
           filterKey={resultFilterKey}
           isFiltering={!!resultFilterKey}

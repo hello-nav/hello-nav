@@ -13,7 +13,7 @@ function getModules(context: Record<string, AppItem[]>): CateItem[] {
   }))
 }
 
-const context: Record<string, AppItem[]> = import.meta.importGlob('./module/*.ts', {
+const context = import.meta.glob<AppItem[]>('./module/*.ts', {
   eager: true,
   import: 'default',
 })

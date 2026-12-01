@@ -24,26 +24,43 @@ const icons: any = {
   'ai/agent': iconAi,
 }
 
+const ANCHOR_ACTIVATION_OFFSET = 240
+
 const Sidebar = ({ list, type, hasFavorite }: ContainWrapProp & { hasFavorite: boolean }) => {
   const [currentAnchor, setCurrentAnchor] = useState<string | null>(null)
   const [showGoTop, setShowGoTop] = useState<boolean | null>(null)
   useEffect(() => {
     const anchors: NodeListOf<HTMLElement> = document.querySelectorAll('h2[id]')
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 240
-      setShowGoTop(scrollPosition >= 1000)
-      let activeAnchor = null
+    let scrollFrame: number | undefined
+
+    const updateActiveAnchor = () => {
+      setShowGoTop(window.scrollY + ANCHOR_ACTIVATION_OFFSET >= 1000)
+      let activeAnchor = anchors[0]?.id ?? null
+
+      // offsetTop is relative to each category container, so every heading
+      // reports 0. Viewport coordinates provide one shared reference frame.
       for (let i = 0; i < anchors.length; i++) {
         const anchor = anchors[i]
-        if (scrollPosition >= anchor.offsetTop) {
-          activeAnchor = anchor.id
-        }
+        if (anchor.getBoundingClientRect().top > ANCHOR_ACTIVATION_OFFSET) break
+        activeAnchor = anchor.id
       }
       setCurrentAnchor(activeAnchor)
     }
-    handleScroll()
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+
+    const handleScroll = () => {
+      if (scrollFrame !== undefined) return
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = undefined
+        updateActiveAnchor()
+      })
+    }
+
+    updateActiveAnchor()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (scrollFrame !== undefined) window.cancelAnimationFrame(scrollFrame)
+    }
   }, [hasFavorite, type, list])
 
   if (!hasFavorite) {
@@ -53,7 +70,10 @@ const Sidebar = ({ list, type, hasFavorite }: ContainWrapProp & { hasFavorite: b
   function goToAnchor(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, id: string) {
     e.preventDefault()
     const target = document.getElementById(id)
-    target && window.scrollTo({ top: target.offsetTop - 180, behavior: 'smooth' })
+    if (target) {
+      window.history.pushState(null, '', `#${id}`)
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
     return false
   }
 

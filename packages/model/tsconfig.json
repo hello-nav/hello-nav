@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES5",
+    "target": "ES2022",
     "useDefineForClassFields": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "declaration": true,
@@ -9,11 +9,11 @@
     "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "module": "ESNext",
-    "moduleResolution": "Node",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
     "isolatedModules": true,
     "outDir": "dist",
-    "types": ["vite-plugin-glob/client", "../../src/types/index.d.ts"]
+    "types": ["vite/client", "../../src/types/index.d.ts"]
   },
   "include": ["src"],
   "references": [{ "path": "../../tsconfig.node.json" }]

@@ -1,31 +1,35 @@
-import fs from 'fs'
-import path from 'path'
-import { defineConfig, Plugin } from 'vite'
-import GlobPlugin from 'vite-plugin-glob'
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig } from 'vite'
+import type { Plugin } from 'vite'
 
 function emitLibraryIcons(): Plugin {
   return {
     name: 'emit-library-icons',
     enforce: 'pre',
-    load: function (id) {
-      var filePath = id.split('?')[0]
+    load(id) {
+      const filePath = id.split('?')[0]
       if (!filePath.includes('/public/icons/') || !/\.(png|jpe?g|svg|gif|webp)$/i.test(filePath)) return
 
-      // Vite 2 always inlines assets in library mode, even when
-      // assetsInlineLimit is zero. Emit them through Rollup so consumers can
-      // cache individual icons instead of downloading one huge Base64 bundle.
-      var referenceId = this.emitFile({
+      // Emit icons explicitly so every library format references cacheable
+      // files instead of embedding the binary data into its JavaScript.
+      const referenceId = this.emitFile({
         type: 'asset',
         name: path.basename(filePath),
         source: fs.readFileSync(filePath),
       })
-      return 'export default import.meta.ROLLUP_FILE_URL_' + referenceId
+      return {
+        code: 'export default import.meta.ROLLUP_FILE_URL_' + referenceId,
+        // The hook converts an image module into JavaScript. Vite 8's
+        // Rolldown pipeline otherwise keeps the original image module type.
+        moduleType: 'js',
+      }
     },
   }
 }
 
 export default defineConfig({
-  plugins: [emitLibraryIcons(), GlobPlugin()],
+  plugins: [emitLibraryIcons()],
   // Icons are imported from this directory so Vite can emit hashed files;
   // do not also copy the entire public directory into the package output.
   publicDir: false,
@@ -37,7 +41,7 @@ export default defineConfig({
       fileName: 'hello-nav',
     },
     assetsInlineLimit: 0,
-    rollupOptions: {
+    rolldownOptions: {
       // 确保外部依赖正确处理
       external: [],
     },
