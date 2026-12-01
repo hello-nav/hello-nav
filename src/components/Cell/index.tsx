@@ -58,17 +58,33 @@ const getSize = (text: string) => {
   return 'normal'
 }
 
+interface AppIconProps {
+  icon: string
+  iconDark?: string
+  className: string
+  name: string
+}
+
+const ThemeAwareIcon = ({ icon, iconDark, className, name }: Required<AppIconProps>) => {
+  const isDark = useTheme()
+  return <img src={isDark ? iconDark : icon} className={className} alt={name} />
+}
+
+const AppIcon = ({ icon, iconDark, className, name }: AppIconProps) =>
+  iconDark ? (
+    <ThemeAwareIcon icon={icon} iconDark={iconDark} className={className} name={name} />
+  ) : (
+    <img src={icon} className={className} alt={name} />
+  )
+
 const Cell = (appItem: AppItem & { title: string | undefined }) => {
   const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius, title } = appItem
   const { favoriteAppNames, hiddenAppNames, filterKey, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
   const size = getSize(name)
-  const isDark = useTheme()
   const repositoryMeta = repository
     ? repositoryProviders[getRepositoryProvider(repository, appItem.repositoryProvider)]
     : undefined
-
-  const currentIcon = isDark && iconDark ? iconDark : icon
 
   const isFavoriteApp =
     (!title || title !== 'favorites') && !appItem.favorite && favoriteAppNames.includes(appItem.name)
@@ -79,7 +95,7 @@ const Cell = (appItem: AppItem & { title: string | undefined }) => {
       <div className="app-wrap">
         <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
           <div className="img-box">
-            <img src={currentIcon} className={imgClass} alt={name} />
+            <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
           </div>
           <p className="title" data-size={size}>
             {name}
@@ -103,7 +119,7 @@ const Cell = (appItem: AppItem & { title: string | undefined }) => {
 
       <div className="app-back">
         <div className="app-setting-head">
-          <img src={currentIcon} className={imgClass} alt={name} />
+          <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
           <p className="title" data-size={size} title={name}>
             {name}
           </p>

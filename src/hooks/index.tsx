@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useCallback } from 'react'
+import { useState, useEffect, createContext, useCallback, useContext, type PropsWithChildren } from 'react'
 
 const AppsContext = createContext({
   favoriteApps: [] as Array<AppItem>,
@@ -161,13 +161,15 @@ const AppsProvider = ({ children }: any) => {
 
 export { AppsContext, AppsProvider }
 
-// Hook to detect current theme
-export function useTheme() {
+const ThemeContext = createContext(false)
+
+const ThemeProvider = ({ children }: PropsWithChildren) => {
   const [isDark, setIsDark] = useState(() => {
     return document.documentElement.classList.contains('theme--dark')
   })
 
   useEffect(() => {
+    // Observe the root once so every card does not create its own MutationObserver.
     const observer = new MutationObserver(() => {
       setIsDark(document.documentElement.classList.contains('theme--dark'))
     })
@@ -180,5 +182,9 @@ export function useTheme() {
     return () => observer.disconnect()
   }, [])
 
-  return isDark
+  return <ThemeContext.Provider value={isDark}>{children}</ThemeContext.Provider>
 }
+
+const useTheme = () => useContext(ThemeContext)
+
+export { ThemeProvider, useTheme }
