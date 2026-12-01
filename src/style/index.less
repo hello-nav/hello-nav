@@ -32,8 +32,24 @@ body {
     'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: 0.3s;
-  transition-property: background, color;
+}
+
+// These properties also animate hover states, so pause them only while theme
+// variables update underneath the page-level view transition.
+.theme--switching {
+  .filter-bar,
+  .sidebar .go-top,
+  .footer__wrap .logo,
+  .footer__wrap .bener-link,
+  .err-message a,
+  .err-message .icon {
+    transition: none;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: ease-in-out;
 }
 
 body:before {

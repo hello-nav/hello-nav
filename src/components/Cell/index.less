@@ -13,7 +13,7 @@
     grid-area: 2 / 2;
     border-radius: 8px;
     transition:
-      background 0.2s,
+      background-color 0.2s,
       transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
     transform-origin: bottom;
     backface-visibility: hidden;
@@ -49,7 +49,6 @@
           max-height: 40px;
           border-radius: 8px;
           opacity: var(--nav-app-logo-op);
-          transition: filter 0.3s;
           filter: none;
           &.less-radius {
             border-radius: 0px;
@@ -68,7 +67,6 @@
         line-height: 20px;
         font-size: 14px;
         color: var(--nav-color-primary);
-        transition: color 0.3s;
       }
       .title[data-size='small'] {
         font-size: 13px;
@@ -91,6 +89,7 @@
       right: 0;
       width: 0;
       height: 0;
+      transition-property: width, height;
       transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
       transition-duration: 0.3s;
       transition-delay: 0.1s;
@@ -116,6 +115,7 @@
           width: 12px;
           height: 12px;
           transform: translate(-20px, 20px);
+          transition-property: transform;
           transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
           transition-duration: 0.3s;
           transition-delay: 0.1s;
@@ -155,8 +155,7 @@
     grid-template-rows: 12px 1fr 22px 7px;
     border-radius: 8px;
     transition:
-      color 0.3s,
-      background 0.3s,
+      background-color 0.3s,
       transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
     transform: rotateY(180deg);
     backface-visibility: hidden;
@@ -173,7 +172,6 @@
         border-radius: 4px;
         margin: auto;
         opacity: var(--nav-app-logo-op);
-        transition: filter 0.3s;
         filter: none;
         &.less-radius {
           border-radius: 1px;
@@ -191,7 +189,6 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         color: var(--nav-color-primary);
-        transition: color 0.3s;
         &[data-size='small'] {
           font-size: 13px;
         }
@@ -241,7 +238,6 @@
       border-radius: 3px;
       width: 3px;
       height: 22px;
-      transition: background 0.3s;
       background: var(--nav-line-color-primary) !important;
     }
   }
@@ -255,7 +251,7 @@
     border-radius: 8px;
     font-size: 40px;
     transition:
-      all 0.3s,
+      background-color 0.3s,
       transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
     transform-origin: center;
     transform: rotateY(180deg);
@@ -300,5 +296,18 @@
   }
   95% {
     transform: rotate(1deg);
+  }
+}
+
+// Theme variables affect every card at once. Pause only their color-related
+// transitions during the switch while retaining flip and corner interactions.
+.theme--switching .cell {
+  .app-wrap,
+  .app-back {
+    transition: transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
+  }
+
+  .app-placeholder {
+    transition: transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
   }
 }

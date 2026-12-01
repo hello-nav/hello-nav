@@ -12,7 +12,7 @@
   background: var(--nav-filter-bg);
   box-shadow: var(--nav-shadow);
   backdrop-filter: blur(20px);
-  transition: 0.3s;
+  transition: background-color 0.3s;
   &:hover {
     background: var(--nav-filter-bg-hover);
   }
@@ -34,9 +34,7 @@
     border-radius: 50%;
     background: var(--nav-action-item-bg);
     background-size: var(--nav-action-item-bg-size);
-    transition:
-      transform 0.3s cubic-bezier(0.6, 0.6, 0, 1),
-      all 0.3s;
+    transition: background-size 0.3s;
     cursor: pointer;
     backdrop-filter: blur(2px);
     &:hover,
@@ -67,9 +65,12 @@
       color: var(--nav-color-primary);
       background: var(--nav-action-item-bg);
       background-size: var(--nav-action-item-bg-size);
-      transition: 0.4s cubic-bezier(0.6, 0.6, 0, 1);
+      transition:
+        width 0.4s cubic-bezier(0.6, 0.6, 0, 1),
+        padding 0.4s cubic-bezier(0.6, 0.6, 0, 1),
+        background-size 0.4s cubic-bezier(0.6, 0.6, 0, 1);
       backdrop-filter: blur(3px);
-      will-change: width, background, padding;
+      will-change: width, padding, background-size;
       &:focus,
       &:not([value='']) {
         width: 210px;
@@ -100,9 +101,7 @@
         top: 0;
         left: 0;
         will-change: opacity;
-        transition:
-          color 0.3s,
-          opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1);
+        transition: opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1);
       }
       .clear-icon {
         opacity: 0;
@@ -112,9 +111,7 @@
         margin-top: -1px;
         z-index: 10;
         will-change: opacity;
-        transition:
-          color 0.3s,
-          opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1);
+        transition: opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1);
         cursor: pointer;
       }
     }
