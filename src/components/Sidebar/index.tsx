@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import { ReactSVG } from 'react-svg'
 import iconFavorite from '../../assets/images/icon-favorite-active.svg'
 import iconFramework from '../../assets/images/icon-framework.svg'
@@ -101,4 +101,4 @@ const Sidebar = ({ list, type, hasFavorite }: ContainWrapProp & { hasFavorite: b
   ) : null
 }
 
-export default Sidebar
+export default memo(Sidebar)

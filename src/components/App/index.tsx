@@ -1,4 +1,4 @@
-import { useState, useContext, useEffect } from 'react'
+import { useState, useContext, useDeferredValue, useEffect, useMemo } from 'react'
 import { IGNORE_KEYWORD_REG, transformAppKeyWords } from '../../utils'
 import { AppsContext } from '../../hooks/index'
 import libraryTree from '@hello-nav/model'
@@ -24,7 +24,10 @@ const libraryMap: LibraryMap = {
 const filterListByKey = (list: AppItem[], key: string) =>
   list.filter(app => (app.keywords as string[]).some(k => k.includes(key)))
 
-const genFilteredByList = (list: (AppItem | CateItem)[], type: CategoryType, filterKey: string) => {
+const genFilteredByList = (list: AppItem[] | CateItem[], type: CategoryType, filterKey: string) => {
+  if (!filterKey) {
+    return list
+  }
   if (type === 'list') {
     return filterListByKey(list as AppItem[], filterKey)
   }
@@ -42,20 +45,33 @@ function App() {
   }
 
   const [isSettingMode, setIsSettingMode] = useState(false)
-  const { favoriteApps, filterKey, setFilterKey } = useContext(AppsContext)
-  const newFilterKey = filterKey.trim().toLowerCase().replace(IGNORE_KEYWORD_REG, '')
-  const libraries: (AppItem | CateItem)[] =
-    type === 'category'
-      ? [
-          {
-            title: 'favorites',
-            children: favoriteApps,
-          },
-          ...libraryMap[type],
-        ]
-      : [...favoriteApps, ...libraryMap[type]]
+  const [filterKey, setFilterKey] = useState('')
+  const deferredFilterKey = useDeferredValue(filterKey)
+  const { favoriteApps } = useContext(AppsContext)
 
-  let filteredLibraries = genFilteredByList(libraries, type, newFilterKey)
+  // Keep the controlled input synchronous while the large card tree follows
+  // the deferred value at a lower priority.
+  const newFilterKey = useMemo(
+    () => deferredFilterKey.trim().toLowerCase().replace(IGNORE_KEYWORD_REG, ''),
+    [deferredFilterKey],
+  )
+  const libraries = useMemo<AppItem[] | CateItem[]>(
+    () =>
+      type === 'category'
+        ? [
+            {
+              title: 'favorites',
+              children: favoriteApps,
+            },
+            ...libraryMap[type],
+          ]
+        : [...favoriteApps, ...libraryMap[type]],
+    [favoriteApps, type],
+  )
+  const filteredLibraries = useMemo(
+    () => genFilteredByList(libraries, type, newFilterKey),
+    [libraries, type, newFilterKey],
+  )
 
   useEffect(() => {
     window.localStorage.__CATEGORY_TYPE__ = type
@@ -86,7 +102,8 @@ function App() {
         <ContainWithNotFind
           list={filteredLibraries}
           type={type}
-          filterKey={filterKey}
+          filterKey={deferredFilterKey}
+          isFiltering={!!deferredFilterKey}
           isSettingMode={isSettingMode}
           resultAppCount={resultAppCount}
           isError={!resultAppCount}

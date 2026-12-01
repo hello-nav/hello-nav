@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { memo, useContext } from 'react'
 import { AppsContext, useTheme } from '../../hooks/index'
 import gitHubIcon from '../../assets/images/github.svg'
 import gitLabIcon from '../../assets/images/gitlab.svg'
@@ -77,9 +77,9 @@ const AppIcon = ({ icon, iconDark, className, name }: AppIconProps) =>
     <img src={icon} className={className} alt={name} />
   )
 
-const Cell = (appItem: AppItem & { title: string | undefined }) => {
+const Cell = (appItem: AppItem & { title: string | undefined; isFiltering: boolean; renderSettings: boolean }) => {
   const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius, title } = appItem
-  const { favoriteAppNames, hiddenAppNames, filterKey, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
+  const { favoriteAppNames, hiddenAppNames, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
   const size = getSize(name)
   const repositoryMeta = repository
@@ -117,39 +117,41 @@ const Cell = (appItem: AppItem & { title: string | undefined }) => {
         )}
       </div>
 
-      <div className="app-back">
-        <div className="app-setting-head">
-          <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
-          <p className="title" data-size={size} title={name}>
-            {name}
-          </p>
-        </div>
-        <div className="app-setting-content">
-          {/* {!appItem.favorite && (
+      {appItem.renderSettings && (
+        <div className="app-back">
+          <div className="app-setting-head">
+            <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
+            <p className="title" data-size={size} title={name}>
+              {name}
+            </p>
+          </div>
+          <div className="app-setting-content">
+            {/* {!appItem.favorite && (
             <div
               className={`icon ${hiddenAppNames.includes(appItem.name) ? 'icon-hide' : 'icon-show'}`}
               onClick={() => toggleVisible(appItem)}
             ></div>
           )} */}
-          {appItem.favorite && !filterKey && (
+            {appItem.favorite && !appItem.isFiltering && (
+              <div
+                className={`icon icon-left ${appItem.first ? 'disabled' : ''}`}
+                onClick={() => moveLeft(appItem)}
+              ></div>
+            )}
             <div
-              className={`icon icon-left ${appItem.first ? 'disabled' : ''}`}
-              onClick={() => moveLeft(appItem)}
+              className={`icon ${appItem.favorite ? 'icon-favorite-active' : 'icon-favorite'}`}
+              onClick={() => toggleFavorite(appItem)}
             ></div>
-          )}
-          <div
-            className={`icon ${appItem.favorite ? 'icon-favorite-active' : 'icon-favorite'}`}
-            onClick={() => toggleFavorite(appItem)}
-          ></div>
-          {appItem.favorite && !filterKey && (
-            <div
-              className={`icon icon-right ${appItem.final ? 'disabled' : ''}`}
-              onClick={() => moveRight(appItem)}
-            ></div>
-          )}
-          {/* <div className="icon icon-edit" onClick={() => onEditApp(appItem)}></div> */}
+            {appItem.favorite && !appItem.isFiltering && (
+              <div
+                className={`icon icon-right ${appItem.final ? 'disabled' : ''}`}
+                onClick={() => moveRight(appItem)}
+              ></div>
+            )}
+            {/* <div className="icon icon-edit" onClick={() => onEditApp(appItem)}></div> */}
+          </div>
         </div>
-      </div>
+      )}
     </li>
   ) : null
 }
@@ -162,4 +164,4 @@ export const PlaceholderCell = () => (
   </li>
 )
 
-export default Cell
+export default memo(Cell)

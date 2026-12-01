@@ -1,22 +1,72 @@
+import { memo, useEffect, useState } from 'react'
 import Cell from '../Cell'
 import './index.less'
 
-const Contain = (list: AppItem[], cate: CateItem | null) => (
+const CARD_FLIP_DURATION_MS = 800
+
+const Contain = (list: AppItem[], cate: CateItem | null, isFiltering: boolean, renderSettings: boolean) => (
   <ul className="app-list">
     {list.map(cell => (
       <Cell
         {...cell}
         title={cate?.title}
+        isFiltering={isFiltering}
+        renderSettings={renderSettings}
         key={cell.name + (cell.favorite ? '_fav' : '') + (cell.hidden ? '_hid' : '')}
       />
     ))}
   </ul>
 )
 
-function ContainWrap({ list, type, isSettingMode }: ContainWrapProp & { isSettingMode: boolean }) {
+function ContainWrap({
+  list,
+  type,
+  isSettingMode,
+  isFiltering,
+}: ContainWrapProp & { isSettingMode: boolean; isFiltering: boolean }) {
+  const [renderSettings, setRenderSettings] = useState(false)
+  const [isReversed, setIsReversed] = useState(false)
+
+  useEffect(() => {
+    let unmountTimer: number | undefined
+
+    if (isSettingMode) {
+      setRenderSettings(true)
+    } else {
+      setIsReversed(false)
+      if (renderSettings) {
+        // Keep backs mounted through the 0.8s exit flip; the small buffer
+        // accounts for the frame where React applies the reverse-class change.
+        unmountTimer = window.setTimeout(() => setRenderSettings(false), CARD_FLIP_DURATION_MS + 50)
+      }
+    }
+
+    return () => {
+      if (unmountTimer !== undefined) window.clearTimeout(unmountTimer)
+    }
+  }, [isSettingMode, renderSettings])
+
+  useEffect(() => {
+    if (!isSettingMode || !renderSettings) return
+
+    let prepareFrame: number | undefined
+    let flipFrame: number | undefined
+
+    // This effect runs only after the backs have committed. Paint their
+    // rotateY(180deg) state once before applying the reverse class.
+    prepareFrame = window.requestAnimationFrame(() => {
+      flipFrame = window.requestAnimationFrame(() => setIsReversed(true))
+    })
+
+    return () => {
+      if (prepareFrame !== undefined) window.cancelAnimationFrame(prepareFrame)
+      if (flipFrame !== undefined) window.cancelAnimationFrame(flipFrame)
+    }
+  }, [isSettingMode, renderSettings])
+
   let contain
   if (type === 'list') {
-    contain = Contain(list as AppItem[], null)
+    contain = Contain(list as AppItem[], null, isFiltering, renderSettings)
   } else {
     contain = (list as CateItem[]).reduce((vmList: React.ReactElement[], cate: CateItem) => {
       const { children: apps } = cate
@@ -29,7 +79,7 @@ function ContainWrap({ list, type, isSettingMode }: ContainWrapProp & { isSettin
                 {cate.title.toUpperCase()}
               </a>
             </h2>
-            {Contain(apps, cate)}
+            {Contain(apps, cate, isFiltering, renderSettings)}
           </div>,
         )
       }
@@ -37,8 +87,8 @@ function ContainWrap({ list, type, isSettingMode }: ContainWrapProp & { isSettin
     }, [])
   }
 
-  const containClass = ['contain-wrap', type, isSettingMode ? 'reverse' : ''].join(' ')
+  const containClass = ['contain-wrap', type, isReversed ? 'reverse' : ''].join(' ')
   return <div className={containClass}>{contain}</div>
 }
 
-export default ContainWrap
+export default memo(ContainWrap)

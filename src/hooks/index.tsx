@@ -11,8 +11,6 @@ const AppsContext = createContext({
   hiddenAppNames: [] as string[],
   setHiddenApps: (apps: Array<AppItem>) => {},
   toggleVisible: (app: AppItem) => {},
-  filterKey: '' as string,
-  setFilterKey: (str: string) => {},
 })
 
 const AppsProvider = ({ children }: any) => {
@@ -139,8 +137,6 @@ const AppsProvider = ({ children }: any) => {
     [hiddenApps],
   )
 
-  const [filterKey, setFilterKey] = useState<string>('')
-
   const value = {
     favoriteApps,
     favoriteAppNames,
@@ -152,8 +148,6 @@ const AppsProvider = ({ children }: any) => {
     hiddenAppNames,
     setHiddenApps,
     toggleVisible,
-    filterKey,
-    setFilterKey,
   }
 
   return <AppsContext.Provider value={value}>{children}</AppsContext.Provider>
