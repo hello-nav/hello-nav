@@ -1,6 +1,7 @@
 import { useState, useContext, useDeferredValue, useEffect, useMemo } from 'react'
 import { IGNORE_KEYWORD_REG, transformAppKeyWords } from '../../utils'
 import { AppsContext } from '../../hooks/index'
+import useProgressiveLibraries from '../../hooks/useProgressiveLibraries'
 import libraryTree from '@hello-nav/model'
 import ActionBar from '../ActionBar'
 import ContainWrap from '../Contain'
@@ -47,13 +48,16 @@ function App() {
   const [isSettingMode, setIsSettingMode] = useState(false)
   const [filterKey, setFilterKey] = useState('')
   const deferredFilterKey = useDeferredValue(filterKey)
+  // Clearing expands the result set, but progressive rendering caps that
+  // synchronous work. Other searches stay deferred so typing remains urgent.
+  const resultFilterKey = filterKey ? deferredFilterKey : ''
   const { favoriteApps } = useContext(AppsContext)
 
   // Keep the controlled input synchronous while the large card tree follows
   // the deferred value at a lower priority.
   const newFilterKey = useMemo(
-    () => deferredFilterKey.trim().toLowerCase().replace(IGNORE_KEYWORD_REG, ''),
-    [deferredFilterKey],
+    () => resultFilterKey.trim().toLowerCase().replace(IGNORE_KEYWORD_REG, ''),
+    [resultFilterKey],
   )
   const libraries = useMemo<AppItem[] | CateItem[]>(
     () =>
@@ -72,6 +76,7 @@ function App() {
     () => genFilteredByList(libraries, type, newFilterKey),
     [libraries, type, newFilterKey],
   )
+  const renderedLibraries = useProgressiveLibraries(filteredLibraries, type, `${type}:${newFilterKey}`)
 
   useEffect(() => {
     window.localStorage.__CATEGORY_TYPE__ = type
@@ -100,10 +105,10 @@ function App() {
       />
       <div className="main">
         <ContainWithNotFind
-          list={filteredLibraries}
+          list={renderedLibraries}
           type={type}
-          filterKey={deferredFilterKey}
-          isFiltering={!!deferredFilterKey}
+          filterKey={resultFilterKey}
+          isFiltering={!!resultFilterKey}
           isSettingMode={isSettingMode}
           resultAppCount={resultAppCount}
           isError={!resultAppCount}

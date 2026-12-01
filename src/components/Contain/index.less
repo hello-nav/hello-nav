@@ -5,6 +5,10 @@
     padding: 80px 5vw 0;
   }
   .category-item {
+    // Off-screen categories keep an estimated block size so the browser can
+    // skip their inner layout and paint work until scrolling brings them near.
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
     &:last-child {
       min-height: calc(100vh - 420px);
     }
@@ -42,6 +46,17 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, 110px);
     justify-content: center;
+  }
+  &.list .cell {
+    // List mode has one large grid rather than category-sized chunks. Skip
+    // off-screen card subtrees while preserving their exact 110px grid size.
+    content-visibility: auto;
+    contain-intrinsic-size: 110px 110px;
+    &:hover {
+      // Paint containment would clip the card shadow, so release it only for
+      // the card currently participating in the hover interaction.
+      content-visibility: visible;
+    }
   }
   &.reverse {
     .app-wrap {

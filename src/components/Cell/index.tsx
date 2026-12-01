@@ -67,14 +67,14 @@ interface AppIconProps {
 
 const ThemeAwareIcon = ({ icon, iconDark, className, name }: Required<AppIconProps>) => {
   const isDark = useTheme()
-  return <img src={isDark ? iconDark : icon} className={className} alt={name} />
+  return <img src={isDark ? iconDark : icon} className={className} alt={name} loading="lazy" decoding="async" />
 }
 
 const AppIcon = ({ icon, iconDark, className, name }: AppIconProps) =>
   iconDark ? (
     <ThemeAwareIcon icon={icon} iconDark={iconDark} className={className} name={name} />
   ) : (
-    <img src={icon} className={className} alt={name} />
+    <img src={icon} className={className} alt={name} loading="lazy" decoding="async" />
   )
 
 const Cell = (appItem: AppItem & { title: string | undefined; isFiltering: boolean; renderSettings: boolean }) => {
