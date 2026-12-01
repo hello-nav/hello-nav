@@ -12,18 +12,22 @@ const repositoryProviders: Record<RepositoryProvider, { icon: string; label: str
   generic: { icon: repositoryIcon, label: 'Source repository' },
 }
 
+const getAnalyticsName = (name: string) => name.replace(/ /g, '-')
+
 function onClickApp(appItem: AppItem) {
+  const analyticsName = getAnalyticsName(appItem.name)
   try {
-    gtag('event', `click-link_${appItem.name.replace(/ /g, '-')}`, {
-      value: appItem.name.replace(/ /g, '-'),
+    gtag('event', `click-link_${analyticsName}`, {
+      value: analyticsName,
     })
   } catch (e) {}
 }
 
-function onCornerClick(e: React.SyntheticEvent, appItem: AppItem) {
+function onCornerClick(appItem: AppItem) {
+  const analyticsName = getAnalyticsName(appItem.name)
   try {
-    gtag('event', `click-repo-link_${appItem.name.replace(/ /g, '-')}`, {
-      value: appItem.name.replace(/ /g, '-'),
+    gtag('event', `click-repo-link_${analyticsName}`, {
+      value: analyticsName,
     })
   } catch (e) {}
 }
@@ -54,10 +58,9 @@ const getSize = (text: string) => {
   return 'normal'
 }
 
-const Cell = (appItem: AppItem & { title: string | undefined; isSettingMode: boolean }) => {
+const Cell = (appItem: AppItem & { title: string | undefined }) => {
   const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius, title } = appItem
-  const { favoriteAppNames, hiddenAppNames, filterKey, moveLeft, moveRight, toggleFavorite, toggleVisible } =
-    useContext(AppsContext)
+  const { favoriteAppNames, hiddenAppNames, filterKey, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
   const size = getSize(name)
   const isDark = useTheme()
@@ -65,13 +68,11 @@ const Cell = (appItem: AppItem & { title: string | undefined; isSettingMode: boo
     ? repositoryProviders[getRepositoryProvider(repository, appItem.repositoryProvider)]
     : undefined
 
-  // Choose the appropriate icon based on theme
   const currentIcon = isDark && iconDark ? iconDark : icon
 
   const isFavoriteApp =
     (!title || title !== 'favorites') && !appItem.favorite && favoriteAppNames.includes(appItem.name)
   const isHiddenApp = hiddenAppNames.includes(appItem.name)
-  const visible = isHiddenApp ? appItem.isSettingMode : true || isFavoriteApp
 
   return !isFavoriteApp ? (
     <li className={`cell ${isHiddenApp ? 'hide' : ''} ${appItem.favorite ? 'favorite' : ''}`}>
@@ -85,7 +86,14 @@ const Cell = (appItem: AppItem & { title: string | undefined; isSettingMode: boo
           </p>
         </a>
         {repositoryMeta && (
-          <a className="corner" href={repository} title={repositoryMeta.label} onClick={e => onCornerClick(e, appItem)}>
+          <a
+            className="corner"
+            href={repository}
+            title={repositoryMeta.label}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onCornerClick(appItem)}
+          >
             <div className="corner-icon-wrap">
               <img className="corner-icon" draggable={false} src={repositoryMeta.icon} alt="" />
             </div>

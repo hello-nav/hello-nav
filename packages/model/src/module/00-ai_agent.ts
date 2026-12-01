@@ -135,10 +135,10 @@ export default <AppItem[]>[
     homepage: 'https://opencode.ai/',
     repository: 'https://github.com/anomalyco/opencode',
     icon: 'opencode.png',
+    iconDark: 'opencode-dark.png',
     keywords: ['opencode', 'ai'],
     name: 'OpenCode',
     lessRadius: true,
-    darkInvert: true,
   },
   {
     homepage: 'https://kiro.dev/',

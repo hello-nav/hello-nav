@@ -45,9 +45,6 @@
         justify-content: center;
         align-items: center;
         img {
-          display: inline-block;
-          width: auto;
-          height: auto;
           max-width: 52px;
           max-height: 40px;
           border-radius: 8px;
@@ -88,13 +85,12 @@
     }
 
     .corner {
-      display: block;
       overflow: hidden;
       position: absolute;
       top: 0;
       right: 0;
-      width: 0px;
-      height: 0px;
+      width: 0;
+      height: 0;
       transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
       transition-duration: 0.3s;
       transition-delay: 0.1s;
@@ -111,7 +107,7 @@
         left: 1px;
         bottom: 1px;
         right: 0;
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0);
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
 
         .corner-icon {
           position: absolute;
@@ -121,7 +117,6 @@
           height: 12px;
           transform: translate(-20px, 20px);
           transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
-          transform-origin: center;
           transition-duration: 0.3s;
           transition-delay: 0.1s;
           user-select: none;
@@ -163,7 +158,6 @@
       color 0.3s,
       background 0.3s,
       transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
-    transform-origin: center;
     transform: rotateY(180deg);
     backface-visibility: hidden;
     background: var(--nav-app-bg);
@@ -172,16 +166,14 @@
       display: grid;
       grid-area: 2 / 1;
       grid-template-rows: 1fr 1fr;
-      font-size: 13px;
       img {
         grid-area: 1 / 1;
-        width: 24px;
-        height: 24px;
+        max-width: 38px;
+        max-height: 24px;
         border-radius: 4px;
         margin: auto;
         opacity: var(--nav-app-logo-op);
         transition: filter 0.3s;
-        vertical-align: middle;
         filter: none;
         &.less-radius {
           border-radius: 1px;
@@ -218,7 +210,6 @@
       grid-area: 3 / 1;
       display: flex;
       justify-content: center;
-      flex: 1;
       .icon {
         user-select: none;
         padding: 3px;
@@ -226,7 +217,6 @@
         cursor: pointer;
         border-radius: 6px;
         font-family: 'iconfont';
-        vertical-align: top;
         line-height: 1;
         &:hover:not(.disabled) {
           background: var(--nav-app-icon-bg-hover);
