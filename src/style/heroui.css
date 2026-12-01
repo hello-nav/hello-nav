@@ -21,3 +21,9 @@
     color: inherit;
   }
 }
+/* Map HeroUI to the site's brand palette for both root themes. */
+:root {
+  --accent: var(--nav-brand);
+  --accent-foreground: var(--nav-brand-foreground);
+  --accent-hover: var(--nav-brand-hover);
+}

@@ -7,6 +7,9 @@
   --nav-color-regular: #a0a0a0;
   --nav-color-secondary: #808080;
 
+  --nav-brand: var(--snow);
+  --nav-brand-foreground: var(--eclipse);
+
   --nav-line-color-primary: #464646;
 
   --nav-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
@@ -30,6 +33,11 @@
   --nav-app-bg-hover: #252525;
   --nav-app-bg-setting: var(--nav-bg-primary);
 
+  // Use a lighter panel surface and keep the secondary inputs recessed.
+  --nav-editing-dialog-background: var(--surface-tertiary);
+  --nav-editing-dialog-foreground: var(--surface-tertiary-foreground);
+  --nav-editing-dialog-control-background: var(--surface);
+
   --nav-app-logo-op: 0.8;
   --nav-app-logo-filter-invert: invert(0.9);
 
@@ -39,13 +47,4 @@
 
   --nav-logo-filter: opacity(0.4) grayscale(1);
   --nav-logo-filter-hover: opacity(1) brightness(0.8);
-}
-
-:root[data-theme='dark'] .editing-dialog__surface {
-  // Use a lighter panel surface and keep the secondary inputs recessed.
-  --nav-editing-dialog-background: var(--surface-tertiary);
-  --nav-editing-dialog-foreground: var(--surface-tertiary-foreground);
-  --default: var(--surface);
-  --accent: var(--snow);
-  --accent-foreground: var(--eclipse);
 }

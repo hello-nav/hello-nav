@@ -7,6 +7,10 @@
   --nav-color-regular: #7f7f7f;
   --nav-color-secondary: #a8a8a8;
 
+  --nav-brand: var(--eclipse);
+  --nav-brand-foreground: var(--snow);
+  --nav-brand-hover: color-mix(in oklab, var(--nav-brand) 90%, var(--nav-brand-foreground) 10%);
+
   --nav-line-color-primary: #e4e4e4;
 
   --nav-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
@@ -33,6 +37,14 @@
 
   --nav-editing-dialog-backdrop: rgba(15, 18, 24, 0.58);
   --nav-editing-dialog-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  --nav-editing-dialog-background: var(--surface);
+  --nav-editing-dialog-foreground: var(--foreground);
+  --nav-editing-dialog-control-background: var(--default);
+  --nav-editing-dialog-control-hover: color-mix(
+    in oklab,
+    var(--nav-editing-dialog-control-background) 96%,
+    var(--default-foreground) 4%
+  );
 
   --nav-app-logo-op: 1;
   --nav-app-logo-filter-invert: none;
@@ -43,19 +55,4 @@
 
   --nav-logo-filter: grayscale(1) opacity(0.8);
   --nav-logo-filter-hover: grayscale(0) opacity(1);
-}
-
-// Scope HeroUI token overrides to the editor instead of changing other controls.
-:root[data-theme='light'] .editing-dialog__surface {
-  --nav-editing-dialog-background: var(--surface);
-  --nav-editing-dialog-foreground: var(--foreground);
-  --accent: var(--eclipse);
-  --accent-foreground: var(--snow);
-}
-
-:root .editing-dialog__surface {
-  // HeroUI resolves these tokens at the root, so re-derive them for the editor palette.
-  --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
-  --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
-  --focus: var(--accent);
 }
