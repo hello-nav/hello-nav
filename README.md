@@ -6,76 +6,67 @@
   </picture>
 </div>
 
-A purely front-end development navigation.
+An elegant, purely front-end navigation hub for developers.
 
 # Hello Nav
 
 [hello-nav.github.io](https://hello-nav.github.io)
 
+
 Chrome New-Tab extension: [Chrome Web Store](https://chromewebstore.google.com/detail/hello-nav/plcklfadokmohkcifkhlelmcilgnpmcd)
 
 ## 🗺 Features
 
-- Elegant and refined UI
-- Effortlessly access over 400 curated apps
-- One-click navigation to GitHub links
-- Powerful and intuitive keyword search
-- Flexible list and category views
-- Instantly access your favorite apps with bookmarks
-- Elegant and efficient sidebar navigation
-- Full support for Dark Mode, easy on the eyes
-- Seamlessly integrated into Chrome’s New-Tab, ready for your next idea
+Hello Nav keeps frequently used developer tools, libraries, services, and communities in one fast, searchable interface. Use it on the web or replace Chrome's new-tab page with the same experience—no account or backend required.
 
-## 🎨 Design Overview
+The catalog currently contains **470+ curated resources across 8 categories**.
 
-![image](https://github.com/user-attachments/assets/280df9e4-a90e-458e-b9f7-630d8e410f9c)
+- Search by product name, technology, or keyword.
+- Switch between category and compact list views.
+- Jump between categories with the fixed sidebar.
+- Save and reorder favorites locally in your browser.
+- Open source repositories directly from each card.
+- Use the same interface on the web and in Chrome's new-tab page.
 
-![image](https://github.com/user-attachments/assets/5755b9a1-4f94-48ed-a8f2-558025f555fc)
+## 🎨 Preview
 
-## ⚡️ Hello Nav on Raycast
+![Hello Nav category view](https://github.com/user-attachments/assets/280df9e4-a90e-458e-b9f7-630d8e410f9c)
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/0902cef4-ebe3-419b-b9af-6241bf393a81" />
-</div>
+![Hello Nav dark mode](https://github.com/user-attachments/assets/5755b9a1-4f94-48ed-a8f2-558025f555fc)
 
-## 🎩 Hello Nav on Alfred
+### ⚡️ Raycast
 
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/c5614985-0608-4019-8484-d4b13566de5f" />
+  <img src="https://github.com/user-attachments/assets/0902cef4-ebe3-419b-b9af-6241bf393a81" alt="Hello Nav in Raycast">
 </div>
 
-## 👩🏻‍💻 Development & Build Instructions
+### 🎩 Alfred
 
-> Note: pnpm is required!
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/c5614985-0608-4019-8484-d4b13566de5f" alt="Hello Nav in Alfred">
+</div>
 
-### Clone and Setup
+## 👩🏻‍💻 Development
+
+- Node.js 22.12 or newer
+- pnpm 12.15
 
 ```bash
 # Clone the repository and navigate into the project directory
-git clone https://github.com/hello-nav/hello-nav.git && cd hello-nav
-
+git clone https://github.com/hello-nav/hello-nav.git
+cd hello-nav
 # Install dependencies
 pnpm install
-```
-
-### Development
-
-```bash
-# Build the library and start the development server
-pnpm run build:lib
-pnpm run dev
-```
-
-### Build for Production
-
-```bash
-# Build the library and project for production
-pnpm run build:lib
-pnpm run build
+# Start the development server
+pnpm dev
+# Build the library and website for production
+pnpm build
+# Build the browser extension
+pnpm build:ext
 ```
 
 ## 📄 License
 
-Hello Nav is licensed under the [MIT license](https://github.com/hello-nav/hello-nav/blob/master/LICENSE).
+Hello Nav is licensed under the [MIT License](https://github.com/hello-nav/hello-nav/blob/master/LICENSE).
 
-© 2018-present Bener
+© 2018–present Bener

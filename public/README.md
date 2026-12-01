@@ -6,37 +6,45 @@
   </picture>
 </div>
 
-# Hello Nav's website
+# Hello Nav
 
-A purely front-end development navigation
+An elegant, purely front-end navigation hub for developers—available on the web and as a Chrome new-tab extension.
 
-## 🌐 Website
+## Use Hello Nav
 
-Visit the website: [hello-nav.github.io](https://hello-nav.github.io)
+| Experience               | Link                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Web app                  | [hello-nav.github.io](https://hello-nav.github.io/)                                                                      |
+| Chrome new-tab extension | [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/hello-nav/plcklfadokmohkcifkhlelmcilgnpmcd) |
+| Source code              | [github.com/hello-nav/hello-nav](https://github.com/hello-nav/hello-nav)                                                 |
 
-## 🛠 Chrome new-tab extension
+## About This Repository
 
-Add Hello Nav to your Chrome: [Chrome Web Store](https://chromewebstore.google.com/detail/hello-nav/plcklfadokmohkcifkhlelmcilgnpmcd)
+The `hello-nav.github.io` repository contains the generated static website deployed to GitHub Pages. Application source, catalog data, build configuration, issues, and contributions live in the [main Hello Nav repository](https://github.com/hello-nav/hello-nav).
 
-## 🗺 Features
+Generated website files should not be edited directly; changes will be replaced by the next deployment.
 
-- Effortlessly access over 300 curated apps
-- One-click navigation to GitHub links
-- Powerful and intuitive keyword search
-- Flexible list and category views, tailored to you
-- Instantly access your favorite apps with bookmarks
-- Elegant and efficient sidebar navigation
-- Full support for Dark Mode, easy on the eyes
-- Seamlessly integrated into Chrome’s new tab, ready for your next idea
+## What You Get
 
-## 🎨 Design Overview
+- **470+ curated resources** across AI, frameworks, UI, CSS, libraries, runtimes, services, and developer communities.
+- Fast keyword search with category and list views.
+- Stable sidebar navigation for moving between large sections.
+- Local favorites that require no account.
+- Direct links to GitHub, GitLab, and other source repositories.
+- The same focused experience on the website and every Chrome new tab.
 
-![image](https://github.com/user-attachments/assets/280df9e4-a90e-458e-b9f7-630d8e410f9c)
+## Preview
 
-![image](https://github.com/user-attachments/assets/5755b9a1-4f94-48ed-a8f2-558025f555fc)
+![Hello Nav category view](https://github.com/user-attachments/assets/280df9e4-a90e-458e-b9f7-630d8e410f9c)
 
-## 📄 License
+![Hello Nav dark mode](https://github.com/user-attachments/assets/5755b9a1-4f94-48ed-a8f2-558025f555fc)
 
-Hello Nav is licensed under the [MIT license](https://github.com/hello-nav/hello-nav/blob/master/LICENSE).
+## Contributing
 
-© 2018-present Bener
+To report a problem, improve the interface, or add a resource to the catalog, open an issue or pull request in [hello-nav/hello-nav](https://github.com/hello-nav/hello-nav).
+
+## License
+
+Hello Nav is available under the [MIT License](https://github.com/hello-nav/hello-nav/blob/master/LICENSE).
+
+© 2018–present Bener
