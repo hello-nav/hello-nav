@@ -3,22 +3,23 @@
   grid-template: 10px 90px 10px / 10px 90px 10px;
   transform-style: preserve-3d;
   perspective: 500px;
+
   &.hide .app-back {
     // animation: 0.7s app-reverse forwards cubic-bezier(0.6, 0.6, 0, 1);
   }
-  .app {
+
+  .app-wrap {
     position: relative;
-    display: grid;
     grid-area: 2 / 2;
-    grid-template: 6px 1fr 20px 10px / 1fr;
     border-radius: 8px;
-    transform-origin: bottom;
     transition:
       background 0.2s,
       transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
+    transform-origin: bottom;
     backface-visibility: hidden;
-    overflow: hidden;
     background: var(--nav-app-bg);
+    overflow: hidden;
+
     &:hover {
       background: var(--nav-app-bg-hover);
       box-shadow: var(--nav-shadow);
@@ -26,111 +27,133 @@
       .corner {
         width: 20px;
         height: 20px;
-        transition-duration: 0.3s;
-        transition-delay: 0.1s;
-      }
-    }
-    .img-box {
-      grid-area: 2 / 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      img {
-        display: inline-block;
-        width: auto;
-        height: auto;
-        max-width: 52px;
-        max-height: 40px;
-        border-radius: 8px;
-        opacity: var(--nav-app-logo-op);
-        transition: filter 0.3s;
-        filter: none;
-        &.less-radius {
-          border-radius: 0px;
-        }
-        &.dark-invert {
-          filter: var(--nav-app-logo-filter-invert);
+        .corner-icon-wrap .corner-icon {
+          transform: translate(-5.5px, 5.5px);
         }
       }
     }
-    .title {
-      grid-area: 3 / 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding: 0 4px;
-      line-height: 20px;
-      font-size: 14px;
-      color: var(--nav-color-primary);
-      transition: color 0.3s;
+
+    .app {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template: 6px 1fr 20px 10px / 1fr;
+
+      .img-box {
+        grid-area: 2 / 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        img {
+          display: inline-block;
+          width: auto;
+          height: auto;
+          max-width: 52px;
+          max-height: 40px;
+          border-radius: 8px;
+          opacity: var(--nav-app-logo-op);
+          transition: filter 0.3s;
+          filter: none;
+          &.less-radius {
+            border-radius: 0px;
+          }
+          &.dark-invert {
+            filter: var(--nav-app-logo-filter-invert);
+          }
+        }
+      }
+      .title {
+        grid-area: 3 / 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 0 4px;
+        line-height: 20px;
+        font-size: 14px;
+        color: var(--nav-color-primary);
+        transition: color 0.3s;
+      }
+      .title[data-size='small'] {
+        font-size: 13px;
+      }
+      .title[data-size='tiny'] {
+        font-size: 12px;
+      }
+      .title[data-size='mini'] {
+        font-size: 11px;
+      }
+      .title[data-size='micro'] {
+        font-size: 10px;
+      }
     }
-    .title[data-size='small'] {
-      font-size: 13px;
-    }
-    .title[data-size='tiny'] {
-      font-size: 12px;
-    }
-    .title[data-size='mini'] {
-      font-size: 11px;
-    }
-    .title[data-size='micro'] {
-      font-size: 10px;
-    }
+
     .corner {
+      display: block;
       overflow: hidden;
       position: absolute;
       top: 0;
       right: 0;
       width: 0px;
       height: 0px;
-      transition-duration: 0.15s;
       transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
+      transition-duration: 0.3s;
+      transition-delay: 0.1s;
       border-radius: 0 8px 0 8px;
       background: var(--nav-app-corner-bg);
       box-shadow:
         0px 2px 6px rgba(128, 128, 128, 0.08),
         0px 2px 2px rgba(58, 58, 58, 0.08);
-      &:hover {
-        width: 26px;
-        height: 26px;
-        transition-duration: 0.3s;
-        .corner-icon-wrap {
-          .corner-icon {
-            transform: rotate(45deg) translate(0px, 6px);
-            transition-duration: 0.2s;
-          }
-        }
-      }
-      &:active {
-        width: 28px;
-        height: 28px;
-        transition-duration: 0.2s;
-        .corner-icon-wrap {
-          .corner-icon {
-            transform: rotate(45deg) translate(0px, 5px);
-          }
-        }
-      }
+
       .corner-icon-wrap {
         overflow: hidden;
         position: absolute;
         top: 0;
-        left: 2px;
-        bottom: 2px;
+        left: 1px;
+        bottom: 1px;
         right: 0;
         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0);
+
         .corner-icon {
           position: absolute;
           top: 0;
           right: 0;
           width: 12px;
           height: 12px;
-          transform: rotate(45deg) translate(0px, 12px);
-          transition: 0.2s 0.1s cubic-bezier(0.6, 0.6, 0, 1);
+          transform: translate(-20px, 20px);
+          transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
+          transform-origin: center;
+          transition-duration: 0.3s;
+          transition-delay: 0.1s;
+          user-select: none;
+        }
+      }
+
+      &:hover {
+        width: 26px;
+        height: 26px;
+        transition-delay: 0s;
+        .corner-icon-wrap {
+          .corner-icon {
+            transform: translate(-5px, 5px);
+            transition-delay: 0s;
+          }
+        }
+      }
+
+      &:active {
+        width: 28px;
+        height: 28px;
+        transition-duration: 0.1s;
+        .corner-icon-wrap {
+          .corner-icon {
+            transform: translate(-5px, 5px) scale(0.95);
+            transition-duration: 0.1s;
+          }
         }
       }
     }
   }
+
   .app-back {
     display: grid;
     grid-area: 2 / 2;

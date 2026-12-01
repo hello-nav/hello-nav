@@ -1,7 +1,16 @@
 import { useContext } from 'react'
 import { AppsContext, useTheme } from '../../hooks/index'
-import gitHubIcon from '../../assets/images/github.png'
+import gitHubIcon from '../../assets/images/github.svg'
+import gitLabIcon from '../../assets/images/gitlab.svg'
+import repositoryIcon from '../../assets/images/repository.svg'
+import { getRepositoryProvider } from '../../utils/repository'
 import './index.less'
+
+const repositoryProviders: Record<RepositoryProvider, { icon: string; label: string }> = {
+  github: { icon: gitHubIcon, label: 'GitHub repository' },
+  gitlab: { icon: gitLabIcon, label: 'GitLab repository' },
+  generic: { icon: repositoryIcon, label: 'Source repository' },
+}
 
 function onClickApp(appItem: AppItem) {
   try {
@@ -12,15 +21,11 @@ function onClickApp(appItem: AppItem) {
 }
 
 function onCornerClick(e: React.SyntheticEvent, appItem: AppItem) {
-  e.preventDefault()
-  e.stopPropagation()
   try {
     gtag('event', `click-repo-link_${appItem.name.replace(/ /g, '-')}`, {
       value: appItem.name.replace(/ /g, '-'),
     })
   } catch (e) {}
-  window.open(appItem.repository)
-  return false
 }
 
 const chinesePattern = /^[\u4e00-\u9fff]+$/
@@ -56,6 +61,9 @@ const Cell = (appItem: AppItem & { title: string | undefined; isSettingMode: boo
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
   const size = getSize(name)
   const isDark = useTheme()
+  const repositoryMeta = repository
+    ? repositoryProviders[getRepositoryProvider(repository, appItem.repositoryProvider)]
+    : undefined
 
   // Choose the appropriate icon based on theme
   const currentIcon = isDark && iconDark ? iconDark : icon
@@ -67,21 +75,24 @@ const Cell = (appItem: AppItem & { title: string | undefined; isSettingMode: boo
 
   return !isFavoriteApp ? (
     <li className={`cell ${isHiddenApp ? 'hide' : ''} ${appItem.favorite ? 'favorite' : ''}`}>
-      <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
-        <div className="img-box">
-          <img src={currentIcon} className={imgClass} alt={name} />
-        </div>
-        <p className="title" data-size={size}>
-          {name}
-        </p>
-        {repository && (
-          <div onKeyDown={() => {}} onClick={e => onCornerClick(e, appItem)} className="corner">
-            <div className="corner-icon-wrap">
-              <img className="corner-icon" draggable={false} src={gitHubIcon} alt="" />
-            </div>
+      <div className="app-wrap">
+        <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
+          <div className="img-box">
+            <img src={currentIcon} className={imgClass} alt={name} />
           </div>
+          <p className="title" data-size={size}>
+            {name}
+          </p>
+        </a>
+        {repositoryMeta && (
+          <a className="corner" href={repository} title={repositoryMeta.label} onClick={e => onCornerClick(e, appItem)}>
+            <div className="corner-icon-wrap">
+              <img className="corner-icon" draggable={false} src={repositoryMeta.icon} alt="" />
+            </div>
+          </a>
         )}
-      </a>
+      </div>
+
       <div className="app-back">
         <div className="app-setting-head">
           <img src={currentIcon} className={imgClass} alt={name} />

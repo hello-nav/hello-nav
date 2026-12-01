@@ -72,7 +72,7 @@ export default <AppItem[]>[
   },
   {
     homepage: 'https://gitlab.com/',
-    repository: 'https://github.com/gitlabhq',
+    repository: 'https://gitlab.com/gitlab-org/gitlab',
     icon: 'gitlab.png',
     keywords: ['gitlab'],
     name: 'GitLab',

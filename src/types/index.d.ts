@@ -1,8 +1,11 @@
 declare global {
+  type RepositoryProvider = 'github' | 'gitlab' | 'generic'
+
   interface AppItem {
     name: string
     homepage: string
     repository?: string
+    repositoryProvider?: RepositoryProvider
     icon: string
     iconDark?: string
     keywords?: string[]
