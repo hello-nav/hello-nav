@@ -1,4 +1,5 @@
 import { useTheme } from '../../hooks'
+import { writePreference } from '../../utils/storage'
 import './index.less'
 
 interface PandaBtnProps {
@@ -30,11 +31,7 @@ function applyTheme() {
   const root = document.documentElement
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
   root.dataset.theme = theme
-  try {
-    window.localStorage.setItem('__THEME__', theme)
-  } catch (_) {
-    // The current theme still applies when storage is unavailable.
-  }
+  writePreference('__THEME__', theme)
   const themeMeta = document.querySelector('meta[name="theme-color"]')
   themeMeta?.setAttribute('content', theme === 'dark' ? 'rgba(45, 46, 48, 0.9)' : '#f6f7f9')
 }

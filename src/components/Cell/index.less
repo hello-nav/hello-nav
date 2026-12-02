@@ -48,6 +48,7 @@
       }
 
       .img-box {
+        position: relative;
         grid-area: 2 / 1;
         display: flex;
         justify-content: center;
@@ -221,9 +222,16 @@
   grid-template-rows: 12px 1fr 22px 7px;
   color: var(--nav-color-primary);
   .app-setting-head {
+    --app-icon-placeholder-size: 24px;
+
+    position: relative;
     display: grid;
     grid-area: 2 / 1;
     grid-template-rows: 1fr 1fr;
+    .app-icon-placeholder {
+      grid-area: 1 / 1;
+      place-self: center;
+    }
     img {
       grid-area: 1 / 1;
       max-width: 38px;
@@ -294,6 +302,21 @@
       color: #ffc107;
     }
   }
+}
+
+.app-icon-placeholder {
+  display: block;
+  inline-size: var(--app-icon-placeholder-size, 34px);
+  block-size: var(--app-icon-placeholder-size, 34px);
+  border-radius: 25%;
+}
+
+.app-icon-pending {
+  // Keep a small layout box so the browser can still lazy-load the image.
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  visibility: hidden;
 }
 
 @keyframes app-reverse {

@@ -4,6 +4,43 @@ import './index.less'
 
 const CARD_FLIP_DURATION_MS = 800
 
+function SkeletonGrid({ count }: { count: number }) {
+  return (
+    <ul className="app-list">
+      {Array.from({ length: count }, (_, index) => (
+        <li key={index} className="cell">
+          <div className="catalog-skeleton__card">
+            <span className="loading-shape catalog-skeleton__icon" />
+            <span className="loading-shape catalog-skeleton__label" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function CatalogSkeleton({ type }: { type: CategoryType }) {
+  return (
+    <div role="status">
+      <span className="sr-only">Loading apps…</span>
+      <div className={`contain-wrap catalog-skeleton ${type}`} aria-hidden="true">
+        {type === 'list' ? (
+          <SkeletonGrid count={48} />
+        ) : (
+          [32, 24].map(count => (
+            <div className="category-item" key={count}>
+              <div className="category-item__title catalog-skeleton__heading">
+                <span className="loading-shape catalog-skeleton__heading-line" />
+              </div>
+              <SkeletonGrid count={count} />
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  )
+}
+
 const Contain = (list: AppItem[], isFiltering: boolean, renderSettings: boolean, showSettings: boolean) => (
   <ul className="app-list">
     {list.map(cell => (

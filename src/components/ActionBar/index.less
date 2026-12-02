@@ -53,6 +53,10 @@
     }
   }
   &__input-warp {
+    --search-control-size: 24px;
+    --search-control-inset: 4px;
+    --search-icon-size: 12px;
+
     position: relative;
     &:hover {
       .search-input {
@@ -65,7 +69,7 @@
       height: var(--nav-action-item-size);
       line-height: var(--nav-action-item-size);
       width: 80px;
-      padding-left: 34px;
+      padding-left: 32px;
       padding-right: 20px;
       border: none;
       border-radius: 100px;
@@ -85,9 +89,9 @@
     .search-input:not([value='']) {
       width: 210px;
       padding-left: 15px;
-      padding-right: 34px;
+      padding-right: 32px;
       ~ .input-icon-wrap {
-        left: calc(100% - 30px);
+        left: calc(100% - var(--search-control-size) - var(--search-control-inset));
         .search-icon {
           opacity: 0;
           pointer-events: none;
@@ -101,18 +105,18 @@
     .input-icon-wrap {
       position: absolute;
       top: 50%;
-      left: 2px;
-      width: 28px;
-      height: 28px;
+      left: var(--search-control-inset);
+      width: var(--search-control-size);
+      height: var(--search-control-size);
       transform: translateY(-50%);
       transition: left 0.4s cubic-bezier(0.6, 0.6, 0, 1);
       pointer-events: none;
       .icon {
         display: block;
+        font-size: var(--search-icon-size);
       }
       .search-icon {
         opacity: 1;
-        pointer-events: auto;
       }
       .search-icon,
       .clear-icon {
@@ -121,25 +125,26 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 28px;
-        height: 28px;
+        width: var(--search-control-size);
+        height: var(--search-control-size);
         border: 0;
         border-radius: 50%;
         background: transparent;
         line-height: 1;
         will-change: opacity;
-        transition:
-          opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1),
-          background-color 0.2s;
-        cursor: pointer;
-        &:hover {
-          background: color-mix(in oklab, var(--nav-color-primary) 10%, transparent);
-        }
+        transition: opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1);
       }
       .clear-icon {
         opacity: 0;
         z-index: 10;
         pointer-events: none;
+        cursor: pointer;
+        transition:
+          opacity 0.4s cubic-bezier(0.6, 0.6, 0, 1),
+          background-color 0.2s;
+        &:hover {
+          background: color-mix(in oklab, var(--nav-color-primary) 10%, transparent);
+        }
       }
     }
   }

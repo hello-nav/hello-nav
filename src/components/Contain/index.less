@@ -1,4 +1,6 @@
 .contain-wrap {
+  --catalog-column-size: 110px;
+
   padding: 80px 3vw 0;
   margin-bottom: 55px;
   &.category {
@@ -40,7 +42,7 @@
   }
   .app-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 110px);
+    grid-template-columns: repeat(auto-fill, var(--catalog-column-size));
     justify-content: center;
   }
   &.reverse {
@@ -65,6 +67,91 @@
         transition: none !important;
       }
     }
+  }
+}
+
+.catalog-skeleton {
+  pointer-events: none;
+  user-select: none;
+
+  .app-list {
+    // Reuse the live column layout and clip complete rows at narrow widths.
+    max-block-size: calc(var(--catalog-column-size) * 2);
+    overflow: hidden;
+  }
+
+  &.list .app-list {
+    max-block-size: calc(var(--catalog-column-size) * 4);
+  }
+
+  &__heading {
+    display: grid;
+    min-block-size: 1.15em;
+    place-items: center;
+  }
+
+  &__heading-line {
+    inline-size: 124px;
+    block-size: 16px;
+    border-radius: 8px;
+  }
+
+  .category-item + .category-item &__heading-line {
+    inline-size: 98px;
+  }
+
+  &__card {
+    display: grid;
+    grid-area: 2 / 2;
+    grid-template-rows: 6px 1fr 20px 10px;
+    place-items: center;
+    border-radius: var(--nav-app-card-radius);
+    background: color-mix(in oklab, var(--nav-bg-primary) 65%, var(--nav-bg-regular));
+  }
+
+  &__icon {
+    grid-row: 2;
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 9px;
+  }
+
+  &__label {
+    grid-row: 3;
+    inline-size: 52px;
+    block-size: 8px;
+    border-radius: 4px;
+  }
+
+  .cell:nth-child(3n + 2) {
+    --loading-delay: 100ms;
+
+    .catalog-skeleton__label {
+      inline-size: 42px;
+    }
+  }
+
+  .cell:nth-child(3n) {
+    --loading-delay: 200ms;
+
+    .catalog-skeleton__label {
+      inline-size: 60px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-skeleton {
+    animation: catalog-skeleton-enter 180ms ease-out 80ms both;
+  }
+}
+
+@keyframes catalog-skeleton-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

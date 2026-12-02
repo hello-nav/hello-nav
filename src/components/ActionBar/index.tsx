@@ -67,17 +67,9 @@ function ActionBar({
           onChange={onInput}
         />
         <div className="input-icon-wrap">
-          <button
-            type="button"
-            className="search-icon"
-            tabIndex={-1}
-            aria-label="Focus search"
-            // Keep the button from taking focus and swapping icons before its click fires.
-            onMouseDown={event => event.preventDefault()}
-            onClick={() => searchInputRef.current?.focus()}
-          >
+          <span className="search-icon" aria-hidden="true">
             <ReactSVG wrapper="span" aria-hidden="true" className="icon" src={iconSearch} />
-          </button>
+          </span>
           <button type="button" className="clear-icon" aria-label="Clear search" onClick={onClear}>
             <ReactSVG wrapper="span" aria-hidden="true" className="icon" src={iconClear} />
           </button>

@@ -1,4 +1,4 @@
-import { memo, useContext, useRef } from 'react'
+import { memo, useContext, useLayoutEffect, useRef, useState } from 'react'
 import { AppsContext, useTheme, type EditingApp } from '../../hooks/index'
 import gitHubIcon from '../../assets/images/github.svg'
 import gitLabIcon from '../../assets/images/gitlab.svg'
@@ -61,32 +61,76 @@ const getSize = (text: string) => {
 interface AppIconProps {
   icon: string
   iconDark?: string
+  customIcon?: AppCustomIcon
   className: string
   name: string
 }
 
-const ThemeAwareIcon = ({ icon, iconDark, className, name }: Required<AppIconProps>) => {
+const ThemeAwareIcon = ({ icon, iconDark, className, name }: AppIconProps & { iconDark: string }) => {
   const isDark = useTheme()
   return <img src={isDark ? iconDark : icon} className={className} alt={name} loading="lazy" decoding="async" />
 }
 
-const AppIcon = ({ icon, iconDark, className, name }: AppIconProps) =>
+const BuiltInAppIcon = ({ icon, iconDark, className, name }: AppIconProps) =>
   iconDark ? (
     <ThemeAwareIcon icon={icon} iconDark={iconDark} className={className} name={name} />
   ) : (
     <img src={icon} className={className} alt={name} loading="lazy" decoding="async" />
   )
 
+export function AppIconPlaceholder() {
+  return <span className="app-icon-placeholder loading-shape" aria-hidden="true" />
+}
+
+function CustomAppIcon({ source, ...fallback }: AppIconProps & { source: string }) {
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>('loading')
+  if (status === 'failed') return <BuiltInAppIcon {...fallback} />
+
+  const isLoading = status === 'loading'
+  return (
+    <>
+      {isLoading && <AppIconPlaceholder />}
+      <img
+        className={isLoading ? 'app-icon-pending' : undefined}
+        src={source}
+        alt={fallback.name}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onLoad={() => setStatus('loaded')}
+        onError={() => setStatus('failed')}
+      />
+    </>
+  )
+}
+
+function UploadedAppIcon({ blob, ...props }: AppIconProps & { blob: Blob }) {
+  const [source, setSource] = useState('')
+  useLayoutEffect(() => {
+    const url = URL.createObjectURL(blob)
+    setSource(url)
+    return () => URL.revokeObjectURL(url)
+  }, [blob])
+
+  return source ? <CustomAppIcon key={source} source={source} {...props} /> : <AppIconPlaceholder />
+}
+
+export function AppIcon({ customIcon, ...props }: AppIconProps) {
+  if (!customIcon) return <BuiltInAppIcon {...props} />
+  if (customIcon.source === 'upload') return <UploadedAppIcon blob={customIcon.blob} {...props} />
+  return <CustomAppIcon key={customIcon.url} source={customIcon.url} {...props} />
+}
+
 // With no edit callback, the same face serves as the dialog's visual replica.
 export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?: () => void }) {
-  const { name, icon, iconDark, darkInvert, lessRadius } = app
-  const { moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
+  const { name, icon, iconDark, customIcon, darkInvert, lessRadius } = app
+  const { appOverridesReady, moveLeft, moveRight, toggleFavorite } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
 
   return (
     <>
       <div className="app-setting-head">
-        <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
+        <AppIcon icon={icon} iconDark={iconDark} customIcon={customIcon} className={imgClass} name={name} />
         <p className="title" data-size={getSize(name)} title={name}>
           {name}
         </p>
@@ -113,6 +157,7 @@ export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?:
           className="icon icon-edit"
           title={`Edit ${name}`}
           aria-label={`Edit ${name}`}
+          disabled={!appOverridesReady}
           onClick={onEdit}
         ></button>
         {app.favorite && !app.isFiltering && (
@@ -130,7 +175,7 @@ export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?:
 }
 
 const Cell = (appItem: EditingApp & { renderSettings: boolean; showSettings: boolean }) => {
-  const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius } = appItem
+  const { name, icon, iconDark, customIcon, homepage, repository, darkInvert, lessRadius } = appItem
   const { hiddenAppNames, editApp } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
   const size = getSize(name)
@@ -138,7 +183,7 @@ const Cell = (appItem: EditingApp & { renderSettings: boolean; showSettings: boo
     ? repositoryProviders[getRepositoryProvider(repository, appItem.repositoryProvider)]
     : undefined
 
-  const isHiddenApp = hiddenAppNames.includes(appItem.name)
+  const isHiddenApp = hiddenAppNames.includes(appItem.originalName || appItem.name)
   const settingsCardRef = useRef<HTMLDivElement>(null)
 
   return (
@@ -146,7 +191,7 @@ const Cell = (appItem: EditingApp & { renderSettings: boolean; showSettings: boo
       <div className="app-wrap" inert={appItem.showSettings}>
         <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
           <div className="img-box">
-            <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
+            <AppIcon icon={icon} iconDark={iconDark} customIcon={customIcon} className={imgClass} name={name} />
           </div>
           <p className="title" data-size={size}>
             {name}

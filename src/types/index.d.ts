@@ -1,6 +1,8 @@
 declare global {
   type RepositoryProvider = 'github' | 'gitlab' | 'generic'
 
+  type AppCustomIcon = { source: 'auto' | 'url'; url: string } | { source: 'upload'; blob: Blob }
+
   interface AppItem {
     name: string
     /** Stable key used when a customized display name differs from the model name. */
@@ -9,6 +11,7 @@ declare global {
     repository?: string
     repositoryProvider?: RepositoryProvider
     icon: string
+    customIcon?: AppCustomIcon
     iconDark?: string
     keywords?: string[]
     darkInvert?: true
@@ -33,12 +36,12 @@ declare global {
   }
 
   interface FilterProps {
-    onInput(e: React.FormEvent): void
+    onInput(e: React.ChangeEvent<HTMLInputElement>): void
     onClear(): void
     filterKey: string
-    toggleType: any
-    toggleSetting: any
-    type: string
+    toggleType(): void
+    toggleSetting(): void
+    type: CategoryType
   }
 
   interface ContainWrapProp {

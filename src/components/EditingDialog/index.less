@@ -91,7 +91,7 @@
 
     @media (hover: hover) {
       // Keep HeroUI's hover fill across the gap between the label and input.
-      &:hover > .input--secondary:not(:focus, :disabled, [aria-disabled='true'], [data-invalid='true']) {
+      &:hover .input--secondary:not(:focus, :disabled, [aria-disabled='true'], [data-invalid='true']) {
         --input-bg: var(--input-bg-hover);
         background-color: var(--input-bg);
         border-color: var(--field-border-hover);
@@ -99,11 +99,139 @@
     }
   }
 
+  &__select {
+    position: relative;
+
+    select {
+      appearance: none;
+      padding-inline-end: 2.25rem;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0.875rem;
+      box-sizing: border-box;
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+    }
+  }
+
   &__actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 8px;
+    margin-top: 24px;
+  }
+
+  &__appearance {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding-top: 8px;
+    border: 0;
+  }
+
+  &__icon-picker {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  &__icon-preview {
+    --app-icon-placeholder-size: 42px;
+
+    position: relative;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    align-self: center;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--default);
+
+    img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 12px;
+      &.dark-invert {
+        filter: var(--nav-app-logo-filter-invert);
+      }
+    }
+  }
+
+  &__icon-placeholder {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border: 1px dashed color-mix(in oklab, currentColor 25%, transparent);
+    border-radius: 12px;
+    color: var(--nav-color-secondary);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    user-select: none;
+  }
+
+  &__icon-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .editing-dialog__icon-url {
+      flex: 1;
+      min-width: 0;
+    }
+
+    button {
+      flex: none;
+    }
+  }
+
+  &__icon-tabs {
+    gap: 6px;
+
+    .tabs__list-container {
+      align-self: flex-start;
+      max-width: 100%;
+    }
+
+    .tabs__list {
+      box-sizing: border-box;
+      padding: 4px;
+    }
+
+    .tabs__tab {
+      height: 26px;
+      padding-inline: 12px;
+      font-size: 12px;
+    }
+
+    // The icon picker already spaces its two rows with the tabs' flex gap.
+    .tabs__panel {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  &__error {
+    color: var(--danger);
+    font-size: 0.875rem;
+  }
+
+  &__hint {
+    color: var(--muted);
+    font-size: 0.75rem;
   }
 }
 
@@ -125,6 +253,10 @@
     &__actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
+
+      button:first-child {
+        grid-column: 1 / -1;
+      }
     }
   }
 }
