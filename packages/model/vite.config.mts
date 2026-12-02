@@ -29,6 +29,8 @@ function emitLibraryIcons(): Plugin {
 }
 
 export default defineConfig({
+  // Published icons resolve beside the library module in the consumer's build.
+  base: './',
   plugins: [emitLibraryIcons()],
   // Icons are imported from this directory so Vite can emit hashed files;
   // do not also copy the entire public directory into the package output.
