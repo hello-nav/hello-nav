@@ -26,4 +26,5 @@
   --accent: var(--nav-brand);
   --accent-foreground: var(--nav-brand-foreground);
   --accent-hover: var(--nav-brand-hover);
+  --focus: var(--nav-focus-ring);
 }

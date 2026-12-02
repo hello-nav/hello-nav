@@ -93,35 +93,43 @@ export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?:
       </div>
       <div className="app-setting-content">
         {app.favorite && !app.isFiltering && (
-          <div
-            className={`icon icon-left ${app.first ? 'disabled' : ''}`}
+          <button
+            type="button"
+            className="icon icon-left"
+            aria-label={`Move ${name} left`}
+            disabled={app.first}
             onClick={onEdit ? () => moveLeft(app) : undefined}
-          ></div>
+          />
         )}
-        <div
+        <button
+          type="button"
           className={`icon ${app.favorite ? 'icon-favorite-active' : 'icon-favorite'}`}
+          aria-label={`Favorite ${name}`}
+          aria-pressed={!!app.favorite}
           onClick={onEdit ? () => toggleFavorite(app) : undefined}
-        ></div>
+        />
         <button
           type="button"
           className="icon icon-edit"
           title={`Edit ${name}`}
           aria-label={`Edit ${name}`}
-          tabIndex={onEdit ? undefined : -1}
           onClick={onEdit}
         ></button>
         {app.favorite && !app.isFiltering && (
-          <div
-            className={`icon icon-right ${app.final ? 'disabled' : ''}`}
+          <button
+            type="button"
+            className="icon icon-right"
+            aria-label={`Move ${name} right`}
+            disabled={app.final}
             onClick={onEdit ? () => moveRight(app) : undefined}
-          ></div>
+          />
         )}
       </div>
     </>
   )
 }
 
-const Cell = (appItem: EditingApp & { renderSettings: boolean }) => {
+const Cell = (appItem: EditingApp & { renderSettings: boolean; showSettings: boolean }) => {
   const { name, icon, iconDark, homepage, repository, darkInvert, lessRadius } = appItem
   const { hiddenAppNames, editApp } = useContext(AppsContext)
   const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
@@ -135,7 +143,7 @@ const Cell = (appItem: EditingApp & { renderSettings: boolean }) => {
 
   return (
     <li className={`cell ${isHiddenApp ? 'hide' : ''} ${appItem.favorite ? 'favorite' : ''}`}>
-      <div className="app-wrap">
+      <div className="app-wrap" inert={appItem.showSettings}>
         <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
           <div className="img-box">
             <AppIcon icon={icon} iconDark={iconDark} className={imgClass} name={name} />
@@ -161,7 +169,7 @@ const Cell = (appItem: EditingApp & { renderSettings: boolean }) => {
       </div>
 
       {appItem.renderSettings && (
-        <div className="app-back app-settings-face" ref={settingsCardRef}>
+        <div className="app-back app-settings-face" ref={settingsCardRef} inert={!appItem.showSettings}>
           <SettingsCardContent app={appItem} onEdit={() => editApp(appItem, settingsCardRef.current)} />
         </div>
       )}

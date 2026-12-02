@@ -4,13 +4,14 @@ import './index.less'
 
 const CARD_FLIP_DURATION_MS = 800
 
-const Contain = (list: AppItem[], isFiltering: boolean, renderSettings: boolean) => (
+const Contain = (list: AppItem[], isFiltering: boolean, renderSettings: boolean, showSettings: boolean) => (
   <ul className="app-list">
     {list.map(cell => (
       <Cell
         {...cell}
         isFiltering={isFiltering}
         renderSettings={renderSettings}
+        showSettings={showSettings}
         key={(cell.originalName || cell.name) + (cell.favorite ? '_fav' : '') + (cell.hidden ? '_hid' : '')}
       />
     ))}
@@ -65,7 +66,7 @@ function ContainWrap({
 
   let contain
   if (type === 'list') {
-    contain = Contain(list as AppItem[], isFiltering, renderSettings)
+    contain = Contain(list as AppItem[], isFiltering, renderSettings, isReversed)
   } else {
     contain = (list as CateItem[]).reduce((vmList: React.ReactElement[], cate: CateItem) => {
       const { children: apps } = cate
@@ -78,7 +79,7 @@ function ContainWrap({
                 {cate.title.toUpperCase()}
               </a>
             </h2>
-            {Contain(apps, isFiltering, renderSettings)}
+            {Contain(apps, isFiltering, renderSettings, isReversed)}
           </div>,
         )
       }

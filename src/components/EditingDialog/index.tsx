@@ -142,8 +142,10 @@ function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLEl
         animateClosed(closeEditing)
       } else if (event.key === 'Tab') {
         const controls = Array.from(
-          panel.querySelectorAll<HTMLElement>('.editing-dialog__surface button, .editing-dialog__surface input'),
-        )
+          panel.querySelectorAll<HTMLElement>(
+            '.editing-dialog__surface :is(button, input, select, [tabindex]):not(:disabled, [aria-disabled="true"])',
+          ),
+        ).filter(control => control.tabIndex >= 0 && control.getClientRects().length > 0)
         const first = controls[0]
         const last = controls.at(-1)
         const active = document.activeElement
@@ -252,7 +254,7 @@ function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLEl
           </Form>
         </div>
 
-        <div className="editing-dialog__card-back app-settings-face" aria-hidden="true">
+        <div className="editing-dialog__card-back app-settings-face" inert aria-hidden="true">
           <SettingsCardContent app={app} />
         </div>
       </section>

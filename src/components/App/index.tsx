@@ -1,4 +1,4 @@
-import { useState, useContext, useDeferredValue, useEffect, useMemo } from 'react'
+import { useState, useContext, useDeferredValue, useEffect, useMemo, useRef } from 'react'
 import { IGNORE_KEYWORD_REG, transformAppKeyWords } from '../../utils'
 import { AppsContext } from '../../hooks/index'
 import libraryTree from '@hello-nav/model'
@@ -45,13 +45,14 @@ function App() {
     window.localStorage.__CATEGORY_TYPE__ = type
   }
 
+  const searchInputRef = useRef<HTMLInputElement>(null)
   const [isSettingMode, setIsSettingMode] = useState(false)
   const [filterKey, setFilterKey] = useState('')
   const deferredFilterKey = useDeferredValue(filterKey)
   // Clearing expands the result set, but progressive rendering caps that
   // synchronous work. Other searches stay deferred so typing remains urgent.
   const resultFilterKey = filterKey ? deferredFilterKey : ''
-  const { favoriteApps, customizeApp, closeEditing } = useContext(AppsContext)
+  const { favoriteApps, customizeApp, closeEditing, editingApp } = useContext(AppsContext)
 
   // Keep the controlled input synchronous while the large card tree follows
   // the deferred value at a lower priority.
@@ -98,6 +99,32 @@ function App() {
     window.localStorage.__CATEGORY_TYPE__ = type
   }, [type])
 
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if (editingApp || event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229) return
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      const key = event.key.toLowerCase()
+      if (key !== 'f' && key !== '/') return
+
+      // Use the original event path so inputs inside a shadow root are protected too.
+      const isEditing = event
+        .composedPath()
+        .some(
+          target =>
+            target instanceof HTMLElement &&
+            (target.isContentEditable ||
+              target.matches('input, textarea, select, [role="textbox"], [role="combobox"]')),
+        )
+      if (isEditing) return
+
+      event.preventDefault()
+      if (key === 'f') searchInputRef.current?.focus()
+      else setIsSettingMode(true)
+    }
+    window.addEventListener('keydown', handleShortcut)
+    return () => window.removeEventListener('keydown', handleShortcut)
+  }, [editingApp])
+
   function toggleType() {
     const typeIndex = CATEGORY_TYPES.indexOf(type)
     setType(CATEGORY_TYPES[(typeIndex + 1) % 2])
@@ -116,9 +143,13 @@ function App() {
   return (
     <div className="body">
       <ActionBar
+        searchInputRef={searchInputRef}
         filterKey={filterKey}
         onInput={(e: React.ChangeEvent<HTMLInputElement>) => setFilterKey(e.target.value)}
-        onClear={() => setFilterKey('')}
+        onClear={() => {
+          setFilterKey('')
+          searchInputRef.current?.focus()
+        }}
         type={type}
         isSettingMode={isSettingMode}
         toggleType={toggleType}

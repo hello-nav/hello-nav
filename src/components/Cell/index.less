@@ -24,6 +24,10 @@
       background: var(--nav-app-bg-hover);
       box-shadow: var(--nav-shadow);
       animation: 2.5s 2s rock infinite;
+    }
+
+    &:hover,
+    &:focus-within {
       .corner {
         width: 20px;
         height: 20px;
@@ -38,6 +42,10 @@
       height: 100%;
       display: grid;
       grid-template: 6px 1fr 20px 10px / 1fr;
+      &:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: -2px;
+      }
 
       .img-box {
         grid-area: 2 / 1;
@@ -133,6 +141,11 @@
             transition-delay: 0s;
           }
         }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: -2px;
       }
 
       &:active {
@@ -264,16 +277,18 @@
       border: 0;
       background: transparent;
       color: inherit;
-      &:hover:not(.disabled) {
+      box-sizing: content-box;
+      &:hover:not(:disabled) {
         background: var(--nav-app-icon-bg-hover);
       }
-      &.disabled {
+      &:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 1px;
+      }
+      &:disabled {
         color: var(--nav-color-secondary);
         cursor: not-allowed;
       }
-    }
-    .icon-edit {
-      box-sizing: content-box;
     }
     .icon-favorite-active {
       color: #ffc107;

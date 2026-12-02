@@ -1,3 +1,4 @@
+import { useTheme } from '../../hooks'
 import './index.less'
 
 interface PandaBtnProps {
@@ -53,12 +54,13 @@ function toggleTheme() {
 }
 
 export default function PandaBtn({ onClick }: PandaBtnProps) {
-  const handleClick: React.MouseEventHandler = e => {
+  const isDark = useTheme()
+  const handleClick: React.MouseEventHandler<HTMLButtonElement> = event => {
     toggleTheme()
-    if (onClick) {
-      ;(onClick as React.MouseEventHandler)(e)
-    }
+    onClick?.(event)
   }
 
-  return <span className="panda-btn" onClick={handleClick} onKeyDown={() => {}} />
+  return (
+    <button type="button" className="panda-btn" aria-label="Dark theme" aria-pressed={isDark} onClick={handleClick} />
+  )
 }
