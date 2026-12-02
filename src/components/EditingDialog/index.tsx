@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { Button, CloseButton, FieldError, Form, Input, Label, Spinner, Tabs, TextField } from '@heroui/react'
 import { AppsContext, getOriginalApp, type EditingApp } from '../../hooks'
 import type { EditableAppFields } from '../../utils/appOverrides'
-import { AppIcon, AppIconPlaceholder, SettingsCardContent } from '../Cell'
+import { AppIcon, AppIconPlaceholder, FrontCardContent, SettingsCardContent } from '../Cell'
 import './index.less'
 
 const CLOSE_FLIP_DURATION_MS = 520
@@ -107,8 +107,11 @@ function createDraft(app: AppItem) {
 }
 
 function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLElement | null }) {
-  const { closeEditing, saveEditedApp } = useContext(AppsContext)
+  const { closeEditing, customizeApp, saveEditedApp } = useContext(AppsContext)
   const original = getOriginalApp(app)
+  const isFrontFace = origin?.classList.contains('app-front-face')
+  // The closing flip should already show the saved values that the restored card will display.
+  const cardApp = { ...customizeApp(app), isFiltering: app.isFiltering }
   const [draft, setDraft] = useState(() => createDraft(app))
   const [uploadedIcon, setUploadedIcon] = useState(() =>
     app.customIcon?.source === 'upload' ? app.customIcon.blob : undefined,
@@ -143,7 +146,7 @@ function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLEl
         if (!panel?.isConnected) return
         // Restore the real card and remove its replica in the same paint.
         flushSync(onClosed)
-        origin?.querySelector<HTMLButtonElement>('.icon-edit')?.focus({ preventScroll: true })
+        origin?.querySelector<HTMLElement>('.icon-edit, .app')?.focus({ preventScroll: true })
       }
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const target = origin?.isConnected ? origin.getBoundingClientRect() : null
@@ -679,8 +682,12 @@ function EditingDialogContent({ app, origin }: { app: EditingApp; origin: HTMLEl
           </Form>
         </div>
 
-        <div className="editing-dialog__card-back app-settings-face" inert aria-hidden="true">
-          <SettingsCardContent app={app} />
+        <div
+          className={`editing-dialog__card-back ${isFrontFace ? 'app-front-face' : 'app-settings-face'}`}
+          inert
+          aria-hidden="true"
+        >
+          {isFrontFace ? <FrontCardContent app={cardApp} /> : <SettingsCardContent app={cardApp} />}
         </div>
       </section>
     </div>

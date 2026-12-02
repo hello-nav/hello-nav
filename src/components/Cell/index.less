@@ -11,155 +11,18 @@
   .app-wrap {
     position: relative;
     grid-area: 2 / 2;
-    border-radius: 8px;
+    border-radius: var(--nav-app-card-radius);
     transition:
       background-color 0.2s,
       transform 0.8s cubic-bezier(0.6, 0.6, 0, 1);
     transform-origin: bottom;
     backface-visibility: hidden;
-    background: var(--nav-app-bg);
     overflow: hidden;
 
     &:hover {
       background: var(--nav-app-bg-hover);
       box-shadow: var(--nav-shadow);
       animation: 2.5s 2s rock infinite;
-    }
-
-    &:hover,
-    &:focus-within {
-      .corner {
-        width: 20px;
-        height: 20px;
-        .corner-icon-wrap .corner-icon {
-          transform: translate(-5.5px, 5.5px);
-        }
-      }
-    }
-
-    .app {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template: 6px 1fr 20px 10px / 1fr;
-      &:focus-visible {
-        outline: 2px solid var(--focus);
-        outline-offset: -2px;
-      }
-
-      .img-box {
-        position: relative;
-        grid-area: 2 / 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        img {
-          max-width: 52px;
-          max-height: 40px;
-          border-radius: 8px;
-          opacity: var(--nav-app-logo-op);
-          filter: none;
-          &.less-radius {
-            border-radius: 0px;
-          }
-          &.dark-invert {
-            filter: var(--nav-app-logo-filter-invert);
-          }
-        }
-      }
-      .title {
-        grid-area: 3 / 1;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        padding: 0 4px;
-        line-height: 20px;
-        font-size: 14px;
-        color: var(--nav-color-primary);
-      }
-      .title[data-size='small'] {
-        font-size: 13px;
-      }
-      .title[data-size='tiny'] {
-        font-size: 12px;
-      }
-      .title[data-size='mini'] {
-        font-size: 11px;
-      }
-      .title[data-size='micro'] {
-        font-size: 10px;
-      }
-    }
-
-    .corner {
-      overflow: hidden;
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 0;
-      height: 0;
-      transition-property: width, height;
-      transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
-      transition-duration: 0.3s;
-      transition-delay: 0.1s;
-      border-radius: 0 8px 0 8px;
-      background: var(--nav-app-corner-bg);
-      box-shadow:
-        0px 2px 6px rgba(128, 128, 128, 0.08),
-        0px 2px 2px rgba(58, 58, 58, 0.08);
-
-      .corner-icon-wrap {
-        overflow: hidden;
-        position: absolute;
-        top: 0;
-        left: 1px;
-        bottom: 1px;
-        right: 0;
-        clip-path: polygon(0 0, 100% 0, 100% 100%);
-
-        .corner-icon {
-          position: absolute;
-          top: 0;
-          right: 0;
-          width: 12px;
-          height: 12px;
-          transform: translate(-20px, 20px);
-          transition-property: transform;
-          transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
-          transition-duration: 0.3s;
-          transition-delay: 0.1s;
-          user-select: none;
-        }
-      }
-
-      &:hover {
-        width: 26px;
-        height: 26px;
-        transition-delay: 0s;
-        .corner-icon-wrap {
-          .corner-icon {
-            transform: translate(-5px, 5px);
-            transition-delay: 0s;
-          }
-        }
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--focus);
-        outline-offset: -2px;
-      }
-
-      &:active {
-        width: 28px;
-        height: 28px;
-        transition-duration: 0.1s;
-        .corner-icon-wrap {
-          .corner-icon {
-            transform: translate(-5px, 5px) scale(0.95);
-            transition-duration: 0.1s;
-          }
-        }
-      }
     }
   }
 
@@ -214,6 +77,172 @@
       border-radius: 6px;
       font-family: 'iconfont';
     }
+  }
+}
+
+.app-front-face {
+  background: var(--nav-app-bg);
+
+  // The editor restores link focus on close. Only visible focus should reveal the corner.
+  &:hover,
+  &:has(> :focus-visible) {
+    .corner {
+      width: 20px;
+      height: 20px;
+      .corner-icon-wrap .corner-icon {
+        transform: translate(-5.5px, 5.5px);
+      }
+    }
+  }
+
+  .app {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template: 6px 1fr 20px 10px / 1fr;
+    &:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .img-box {
+      position: relative;
+      grid-area: 2 / 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      img {
+        max-width: 52px;
+        max-height: 40px;
+        border-radius: 8px;
+        opacity: var(--nav-app-logo-op);
+        filter: none;
+        &.less-radius {
+          border-radius: 0px;
+        }
+        &.dark-invert {
+          filter: var(--nav-app-logo-filter-invert);
+        }
+      }
+    }
+    .title {
+      grid-area: 3 / 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 4px;
+      line-height: 20px;
+      font-size: 14px;
+      color: var(--nav-color-primary);
+    }
+    .title[data-size='small'] {
+      font-size: 13px;
+    }
+    .title[data-size='tiny'] {
+      font-size: 12px;
+    }
+    .title[data-size='mini'] {
+      font-size: 11px;
+    }
+    .title[data-size='micro'] {
+      font-size: 10px;
+    }
+  }
+
+  .corner {
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    transition-property: width, height;
+    transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
+    transition-duration: 0.3s;
+    transition-delay: 0.1s;
+    border-radius: 0 8px 0 8px;
+    background: var(--nav-app-corner-bg);
+    box-shadow:
+      0px 2px 6px rgba(128, 128, 128, 0.08),
+      0px 2px 2px rgba(58, 58, 58, 0.08);
+
+    .corner-icon-wrap {
+      overflow: hidden;
+      position: absolute;
+      top: 0;
+      left: 1px;
+      bottom: 1px;
+      right: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+
+      .corner-icon {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 12px;
+        height: 12px;
+        transform: translate(-20px, 20px);
+        transition-property: transform;
+        transition-timing-function: cubic-bezier(0.6, 0.6, 0, 1);
+        transition-duration: 0.3s;
+        transition-delay: 0.1s;
+        user-select: none;
+      }
+    }
+
+    &:hover {
+      width: 26px;
+      height: 26px;
+      transition-delay: 0s;
+      .corner-icon-wrap {
+        .corner-icon {
+          transform: translate(-5px, 5px);
+          transition-delay: 0s;
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    &:active {
+      width: 28px;
+      height: 28px;
+      transition-duration: 0.1s;
+      .corner-icon-wrap {
+        .corner-icon {
+          transform: translate(-5px, 5px) scale(0.95);
+          transition-duration: 0.1s;
+        }
+      }
+    }
+  }
+}
+
+.card-context-menu {
+  position: fixed;
+  z-index: 2030;
+  min-inline-size: min(156px, calc(100vw - 16px));
+  max-inline-size: calc(100vw - 16px);
+  max-block-size: calc(100dvh - 16px);
+  overflow: auto;
+  border: 1px solid var(--nav-line-color-primary);
+  border-radius: 12px;
+  background: var(--overlay);
+  color: var(--overlay-foreground);
+  box-shadow: var(--overlay-shadow);
+
+  &,
+  .menu,
+  .menu-item {
+    box-sizing: border-box;
+  }
+
+  .menu-item {
+    border-radius: 8px;
+    user-select: none;
   }
 }
 

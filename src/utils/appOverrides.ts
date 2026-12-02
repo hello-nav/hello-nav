@@ -45,6 +45,11 @@ export async function readAppOverrides(): Promise<Map<string, EditableAppFields>
   return new Map(records.map(({ appId, fields }) => [appId, fields]))
 }
 
+export async function readAppOverride(appId: string): Promise<EditableAppFields | undefined> {
+  const record = await runTransaction<AppOverrideRecord | undefined>('readonly', store => store.get(appId))
+  return record?.fields
+}
+
 export async function writeAppOverride(appId: string, fields?: EditableAppFields): Promise<void> {
   if (fields) {
     await runTransaction('readwrite', store => store.put({ appId, fields } satisfies AppOverrideRecord))

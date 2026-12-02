@@ -4,6 +4,7 @@ import gitHubIcon from '../../assets/images/github.svg'
 import gitLabIcon from '../../assets/images/gitlab.svg'
 import repositoryIcon from '../../assets/images/repository.svg'
 import { getRepositoryProvider } from '../../utils/repository'
+import CardContextMenu, { type CardMenuAnchor } from './CardContextMenu'
 import './index.less'
 
 const repositoryProviders: Record<RepositoryProvider, { icon: string; label: string }> = {
@@ -121,6 +122,41 @@ export function AppIcon({ customIcon, ...props }: AppIconProps) {
   return <CustomAppIcon key={customIcon.url} source={customIcon.url} {...props} />
 }
 
+export function FrontCardContent({ app }: { app: AppItem }) {
+  const { name, icon, iconDark, customIcon, homepage, repository, darkInvert, lessRadius } = app
+  const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
+  const repositoryMeta = repository
+    ? repositoryProviders[getRepositoryProvider(repository, app.repositoryProvider)]
+    : undefined
+
+  return (
+    <>
+      <a className="app" href={homepage} title={name} onClick={() => onClickApp(app)}>
+        <div className="img-box">
+          <AppIcon icon={icon} iconDark={iconDark} customIcon={customIcon} className={imgClass} name={name} />
+        </div>
+        <p className="title" data-size={getSize(name)}>
+          {name}
+        </p>
+      </a>
+      {repositoryMeta && (
+        <a
+          className="corner"
+          href={repository}
+          title={repositoryMeta.label}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => onCornerClick(app)}
+        >
+          <div className="corner-icon-wrap">
+            <img className="corner-icon" draggable={false} src={repositoryMeta.icon} alt="" />
+          </div>
+        </a>
+      )}
+    </>
+  )
+}
+
 // With no edit callback, the same face serves as the dialog's visual replica.
 export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?: () => void }) {
   const { name, icon, iconDark, customIcon, darkInvert, lessRadius } = app
@@ -175,44 +211,46 @@ export function SettingsCardContent({ app, onEdit }: { app: EditingApp; onEdit?:
 }
 
 const Cell = (appItem: EditingApp & { renderSettings: boolean; showSettings: boolean }) => {
-  const { name, icon, iconDark, customIcon, homepage, repository, darkInvert, lessRadius } = appItem
   const { hiddenAppNames, editApp } = useContext(AppsContext)
-  const imgClass = [darkInvert ? 'dark-invert' : '', lessRadius ? 'less-radius' : ''].join(' ')
-  const size = getSize(name)
-  const repositoryMeta = repository
-    ? repositoryProviders[getRepositoryProvider(repository, appItem.repositoryProvider)]
-    : undefined
-
   const isHiddenApp = hiddenAppNames.includes(appItem.originalName || appItem.name)
   const settingsCardRef = useRef<HTMLDivElement>(null)
+  const [menuAnchor, setMenuAnchor] = useState<CardMenuAnchor | null>(null)
+
+  // Discard the menu when settings flips the card, including via the global shortcut.
+  if (appItem.showSettings && menuAnchor) setMenuAnchor(null)
 
   return (
     <li className={`cell ${isHiddenApp ? 'hide' : ''} ${appItem.favorite ? 'favorite' : ''}`}>
-      <div className="app-wrap" inert={appItem.showSettings}>
-        <a className="app" href={homepage} title={name} onClick={() => onClickApp(appItem)}>
-          <div className="img-box">
-            <AppIcon icon={icon} iconDark={iconDark} customIcon={customIcon} className={imgClass} name={name} />
-          </div>
-          <p className="title" data-size={size}>
-            {name}
-          </p>
-        </a>
-        {repositoryMeta && (
-          <a
-            className="corner"
-            href={repository}
-            title={repositoryMeta.label}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => onCornerClick(appItem)}
-          >
-            <div className="corner-icon-wrap">
-              <img className="corner-icon" draggable={false} src={repositoryMeta.icon} alt="" />
-            </div>
-          </a>
-        )}
+      <div
+        className="app-wrap app-front-face"
+        inert={appItem.showSettings}
+        onContextMenu={event => {
+          const trigger = event.target instanceof Element && event.target.closest('a')
+          const link = trigger || event.currentTarget.querySelector<HTMLAnchorElement>('.app')
+          if (!link) return
+          event.preventDefault()
+          setMenuAnchor({ x: event.clientX, y: event.clientY, trigger: link })
+        }}
+        onKeyDown={event => {
+          if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return
+          const trigger = event.target
+          if (!(trigger instanceof HTMLAnchorElement)) return
+          event.preventDefault()
+          const { left, bottom } = trigger.getBoundingClientRect()
+          setMenuAnchor({ x: left, y: bottom, trigger })
+        }}
+      >
+        <FrontCardContent app={appItem} />
       </div>
 
+      {menuAnchor && (
+        <CardContextMenu
+          anchor={menuAnchor}
+          app={appItem}
+          onClose={() => setMenuAnchor(null)}
+          onEdit={() => editApp(appItem, menuAnchor.trigger.closest<HTMLElement>('.app-wrap'))}
+        />
+      )}
       {appItem.renderSettings && (
         <div className="app-back app-settings-face" ref={settingsCardRef} inert={!appItem.showSettings}>
           <SettingsCardContent app={appItem} onEdit={() => editApp(appItem, settingsCardRef.current)} />

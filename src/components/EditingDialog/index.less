@@ -63,8 +63,11 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: var(--nav-app-bg-setting);
     transform: rotateY(180deg);
+
+    &.app-settings-face {
+      background: var(--nav-app-bg-setting);
+    }
   }
 
   &__header {

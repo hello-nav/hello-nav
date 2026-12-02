@@ -8,8 +8,11 @@
 @import '@heroui/styles/components/field-error.css' layer(components);
 @import '@heroui/styles/components/input.css' layer(components);
 @import '@heroui/styles/components/label.css' layer(components);
+@import '@heroui/styles/components/menu.css' layer(components);
+@import '@heroui/styles/components/menu-item.css' layer(components);
 @import '@heroui/styles/components/spinner.css' layer(components);
 @import '@heroui/styles/components/tabs.css' layer(components);
+@import '@heroui/styles/components/toast.css' layer(components);
 @import '@heroui/styles/utilities';
 @import '@heroui/styles/variants';
 

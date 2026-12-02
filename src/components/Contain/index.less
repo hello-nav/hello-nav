@@ -43,6 +43,7 @@
   .app-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, var(--catalog-column-size));
+    grid-auto-rows: var(--catalog-column-size);
     justify-content: center;
   }
   &.reverse {
@@ -73,16 +74,6 @@
 .catalog-skeleton {
   pointer-events: none;
   user-select: none;
-
-  .app-list {
-    // Reuse the live column layout and clip complete rows at narrow widths.
-    max-block-size: calc(var(--catalog-column-size) * 2);
-    overflow: hidden;
-  }
-
-  &.list .app-list {
-    max-block-size: calc(var(--catalog-column-size) * 4);
-  }
 
   &__heading {
     display: grid;
@@ -124,16 +115,12 @@
   }
 
   .cell:nth-child(3n + 2) {
-    --loading-delay: 100ms;
-
     .catalog-skeleton__label {
       inline-size: 42px;
     }
   }
 
   .cell:nth-child(3n) {
-    --loading-delay: 200ms;
-
     .catalog-skeleton__label {
       inline-size: 60px;
     }
@@ -143,6 +130,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .catalog-skeleton {
     animation: catalog-skeleton-enter 180ms ease-out 80ms both;
+
+    .app-list {
+      animation: loading-shape-pulse 1.2s ease-in-out infinite alternate;
+    }
   }
 }
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, createContext, useCallback, useContext, useRef, type PropsWithChildren } from 'react'
 import libraryTree from '@hello-nav/model'
-import { readAppOverrides, writeAppOverride, type EditableAppFields } from '../utils/appOverrides'
+import { readAppOverride, readAppOverrides, writeAppOverride, type EditableAppFields } from '../utils/appOverrides'
 import { isLocalStorageEvent, readStoredJson, writePreference } from '../utils/storage'
 
 const APP_OVERRIDES_CHANNEL = 'hello-nav:app-overrides'
@@ -64,32 +64,67 @@ const AppsContext = createContext({
 const AppsProvider = ({ children }: PropsWithChildren) => {
   const [appOverrides, setAppOverrides] = useState<Map<string, EditableAppFields> | null>(null)
   const appOverridesReady = appOverrides !== null
-  const overrideReadId = useRef(0)
   const overrideChannel = useRef<BroadcastChannel | null>(null)
+  const overrideTasks = useRef(new Map<string, Promise<void>>())
 
-  const refreshAppOverrides = useCallback(async () => {
-    const readId = ++overrideReadId.current
-    try {
-      const overrides = await readAppOverrides()
-      if (readId === overrideReadId.current) setAppOverrides(overrides)
-    } catch {
-      // The catalog remains usable if the browser cannot open IndexedDB.
-      if (readId === overrideReadId.current) setAppOverrides(current => current ?? new Map())
+  const applyAppOverride = useCallback((appId: string, fields?: EditableAppFields) => {
+    setAppOverrides(current => {
+      if (!fields && !current?.has(appId)) return current
+      const next = new Map(current)
+      if (fields) next.set(appId, fields)
+      else next.delete(appId)
+      return next
+    })
+  }, [])
+
+  const enqueueOverrideTask = useCallback((appId: string, task: () => Promise<void>) => {
+    const tasks = overrideTasks.current
+    const previous = tasks.get(appId) ?? Promise.resolve()
+    // Serialize this app's reads and writes so a pending sync cannot overwrite a newer local save.
+    const next = previous.catch(() => {}).then(task)
+    tasks.set(appId, next)
+    const release = () => {
+      if (tasks.get(appId) === next) tasks.delete(appId)
     }
+    void next.then(release, release)
+    return next
   }, [])
 
   useEffect(() => {
+    let active = true
+    const initialize = async () => {
+      try {
+        const overrides = await readAppOverrides()
+        if (active) setAppOverrides(overrides)
+      } catch {
+        // The catalog remains usable if the browser cannot open IndexedDB.
+        if (active) setAppOverrides(current => current ?? new Map())
+      }
+    }
+    const initialRead = initialize()
     const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(APP_OVERRIDES_CHANNEL)
     overrideChannel.current = channel
-    if (channel) channel.onmessage = refreshAppOverrides
-    void refreshAppOverrides()
+    if (channel) {
+      channel.onmessage = ({ data: appId }: MessageEvent<unknown>) => {
+        if (typeof appId !== 'string') return
+        void enqueueOverrideTask(appId, async () => {
+          // Apply incoming records after the startup snapshot has been queued in state.
+          await initialRead
+          if (!active) return
+          const fields = await readAppOverride(appId)
+          if (active) applyAppOverride(appId, fields)
+        }).catch(() => {
+          // Keep the current record if this sync read fails.
+        })
+      }
+    }
 
     return () => {
-      overrideReadId.current += 1
+      active = false
       overrideChannel.current = null
       channel?.close()
     }
-  }, [refreshAppOverrides])
+  }, [applyAppOverride, enqueueOverrideTask])
 
   const customizeApp = useCallback(
     (app: AppItem): AppItem => {
@@ -237,23 +272,17 @@ const AppsProvider = ({ children }: PropsWithChildren) => {
       const originalName = getAppIdentity(editingApp)
       const override = Object.keys(app).length ? app : undefined
       try {
-        await writeAppOverride(originalName, override)
+        await enqueueOverrideTask(originalName, async () => {
+          await writeAppOverride(originalName, override)
+          applyAppOverride(originalName, override)
+          overrideChannel.current?.postMessage(originalName)
+        })
       } catch {
         return false
       }
-
-      setAppOverrides(current => {
-        const next = new Map(current)
-        if (override) next.set(originalName, override)
-        else next.delete(originalName)
-        return next
-      })
-      // Read again after committing so an earlier cross-tab refresh cannot replace this save.
-      void refreshAppOverrides()
-      overrideChannel.current?.postMessage(null)
       return true
     },
-    [editingApp, refreshAppOverrides],
+    [applyAppOverride, editingApp, enqueueOverrideTask],
   )
 
   const value = {

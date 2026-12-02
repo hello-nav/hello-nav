@@ -1,4 +1,5 @@
 import { useState, useContext, useDeferredValue, useEffect, useMemo, useRef } from 'react'
+import { Toast } from '@heroui/react'
 import { normalizeSearch } from '../../utils'
 import { AppsContext } from '../../hooks/index'
 import { readPreference, writePreference } from '../../utils/storage'
@@ -161,6 +162,7 @@ function App() {
       {resultAppCount ? <Sidebar list={filteredLibraries} type={type} hasFavorite={!!favoriteApps.length} /> : null}
       <Footer />
       <EditingDialog />
+      <Toast.Provider width={240} />
     </div>
   )
 }
