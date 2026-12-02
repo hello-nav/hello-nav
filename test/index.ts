@@ -1,62 +1,81 @@
 /// <reference path="../src/types/index.d.ts" />
 
-const fs = require('fs')
-const path = require('path')
+import { writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+
 const libraryTree = require('@hello-nav/model') as CateItem[]
+const REQUEST_TIMEOUT_MS = 10_000
+const POOL_SIZE = 10
+const headers = {
+  'User-Agent': 'Mozilla/5.0 (compatible; Hello Nav link checker)',
+}
 
-const urls: string[] = []
+type LinkResult = { url: string; status: 'ok' | 'broken' | 'unverified'; detail?: string }
 
-libraryTree
-  .reduce((res: AppItem[], item: CateItem) => res.concat(...item.children), [])
-  .forEach(app => {
-    app.homepage && urls.push(app.homepage)
-    app.repository && urls.push(app.repository)
-  })
+async function requestStatus(url: string, method: 'HEAD' | 'GET'): Promise<number> {
+  const response = await fetch(url, { method, headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+  // Checking a GET fallback requires the headers only, even for large downloads.
+  void response.body?.cancel().catch(() => {})
+  return response.status
+}
 
-async function checkUrls(urls: string[], poolSize = 10) {
-  const results: any = []
-  const ongoingPromises = new Set()
-  const logStream = fs.createWriteStream(path.resolve(__dirname, './check-log.txt'))
-  const headers = {
-    'User-Agent':
-      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36',
-    Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-    'Accept-Language': 'en-US,en;q=0.9',
+async function checkUrl(url: string): Promise<LinkResult> {
+  try {
+    const status = await requestStatus(url, 'HEAD')
+    if (status >= 200 && status < 300) return { url, status: 'ok' }
+  } catch {
+    // Some sites reject or time out on HEAD but still serve the page via GET.
   }
 
-  async function checkUrlValid(url: string) {
-    return fetch(url, { method: 'HEAD', headers })
-      .then(res => res.ok || Promise.reject(new Error(`HEAD request not ok: ${res.status}`)))
-      .catch(_ =>
-        fetch(url, { method: 'GET', headers })
-          .then(res => res.ok)
-          .catch(_ => false),
-      )
+  try {
+    const status = await requestStatus(url, 'GET')
+    if (status >= 200 && status < 300) return { url, status: 'ok' }
+    return { url, status: status === 404 || status === 410 ? 'broken' : 'unverified', detail: `HTTP ${status}` }
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error)
+    return { url, status: 'unverified', detail }
   }
+}
 
-  for (const url of urls) {
-    const promise = checkUrlValid(url).then(status => {
-      if (status) {
-        console.log('\x1b[32m%s\x1b[0m', url)
-      } else {
-        console.log('\x1b[31m%s\x1b[0m', url)
-        results.push({ url, status })
-        logStream.write(`${url}\n`, 'utf-8')
-      }
-      ongoingPromises.delete(promise)
-    })
-    ongoingPromises.add(promise)
-    if (ongoingPromises.size >= poolSize) {
-      await Promise.race(ongoingPromises)
+async function main() {
+  const urls = new Set<string>()
+  for (const category of libraryTree) {
+    for (const app of category.children) {
+      if (app.homepage) urls.add(app.homepage)
+      if (app.repository) urls.add(app.repository)
     }
   }
 
-  await Promise.all(ongoingPromises)
-  logStream.end()
+  const pending = urls.values()
+  const failures: string[] = []
+  let brokenCount = 0
+  let unverifiedCount = 0
 
-  return results
+  // Workers advance the same iterator so each URL is checked once.
+  await Promise.all(
+    Array.from({ length: POOL_SIZE }, async () => {
+      for (const url of pending) {
+        const result = await checkUrl(url)
+        if (result.status === 'ok') {
+          console.log('\x1b[32m%s\x1b[0m', url)
+          continue
+        }
+        if (result.status === 'broken') brokenCount += 1
+        else unverifiedCount += 1
+        const message = `${result.status}: ${url} (${result.detail})`
+        console.error(message)
+        failures.push(message)
+      }
+    }),
+  )
+
+  await writeFile(resolve(__dirname, './check-log.txt'), failures.length ? `${failures.join('\n')}\n` : '', 'utf8')
+  console.log(`Checked ${urls.size} links: ${brokenCount} broken, ${unverifiedCount} unverified.`)
+  // Distinguish confirmed broken links from network failures in automated runs.
+  process.exitCode = brokenCount > 0 ? 1 : unverifiedCount > 0 ? 2 : 0
 }
 
-checkUrls(urls)
-
-export {}
+void main().catch(error => {
+  console.error(error)
+  process.exitCode = 2
+})
